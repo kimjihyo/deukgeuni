@@ -79,6 +79,12 @@ class FatigueRules(unittest.TestCase):
         xs = [st("2026-11-04", D, 200, 4, 8), st("2026-11-11", D, 200, 4, 9), st("2026-11-18", D, 200, 3, 9.5)]
         self.assertIn("2번 연속 하락", E.fatigue(xs, []))
 
+    def test_volume_day_not_compared_with_heavy_days(self):
+        # real case 12/3: heavy 170x4@9, 170x3@8.5, then volume day 160x4@8.5 → not a fatigue signal
+        xs = [st("2026-11-21", S, 170, 4, 9), st("2026-11-28", S, 170, 3, 8.5),
+              st("2026-12-03", S, 155, 4, 7.5, kind="work"), st("2026-12-03", S, 160, 4, 8.5, kind="work")]
+        self.assertIn("피로 신호: 없음", E.fatigue(xs, []))
+
     def test_backoff_collapse_and_pain_note(self):
         xs = [st("2026-11-11", S, 150, 2, 9, kind="backoff", target_reps="3"),
               st("2026-11-18", S, 150, 2, 9, kind="backoff", target_reps="3", note="무릎 통증")]

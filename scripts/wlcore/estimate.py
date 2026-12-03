@@ -185,8 +185,10 @@ def fatigue(sets: list[dict], sessions: list[dict], as_of: str | None = None, da
             if len(per_day) >= 3 and per_day[-3][1] < per_day[-2][1] < per_day[-1][1]:
                 found.append(f"{lift}: 같은 {w:g}×{r}의 RPE가 2번 연속 상승 " + " → ".join(f"{d} @{v:g}" for d, v in per_day[-3:]))
         # 2) comparable top-set e1RM falling twice in a row (>1% each)
+        #    heavy days only (a set_type "top" that day): a volume day is not comparable to a heavy day
         best, _ = qualifying(sets, lift, last)
-        ds = sorted(d for d in best if d >= since)
+        heavy = {s["date"] for s in sets if s["exercise_id"] == lift and s["set_type"] == "top"}
+        ds = sorted(d for d in best if d >= since and d in heavy)
         if len(ds) >= 3:
             a, b, c = (best[d][1] for d in ds[-3:])
             if b < a * 0.99 and c < b * 0.99:
