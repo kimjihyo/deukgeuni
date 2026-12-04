@@ -45,6 +45,13 @@ class EstimateRules(unittest.TestCase):
         self.assertTrue(out.startswith("처방 barbell_bench_press: 135 kg × 3 @8"), out)
         self.assertGreaterEqual(E.predicted_rpe(140, 3, est.value), 8.5)  # 140x3 is no longer "an @8"
 
+    def test_volume_day_does_not_drag_estimate(self):
+        xs = [st("2026-11-21", S, 170, 4, 9), st("2026-11-28", S, 170, 3, 8.5),
+              st("2026-12-03", S, 160, 4, 8.5, kind="work")]
+        est = E.estimate(xs, S, as_of="2026-12-04")
+        self.assertEqual([d for d, _, _ in est.basis], ["2026-11-28", "2026-11-21"])
+        self.assertIn("볼륨 날", est.text())
+
     def test_predicted_rpe_matches_chart(self):
         self.assertAlmostEqual(E.predicted_rpe(86.3, 5, 100), 10, places=1)
         self.assertAlmostEqual(E.predicted_rpe(86.3, 3, 100), 8, places=1)

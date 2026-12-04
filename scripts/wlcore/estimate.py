@@ -122,7 +122,13 @@ def estimate(sets: list[dict], lift: str, as_of: str | None = None) -> Estimate:
         return Estimate(lift, None, excluded=excluded)
     dates = sorted(best, reverse=True)
     cutoff = (date.fromisoformat(dates[0]) - timedelta(days=WINDOW_DAYS)).isoformat()
-    dates = [d for d in dates if d >= cutoff][:3]
+    dates = [d for d in dates if d >= cutoff]
+    # heavy days (a top set that day) first: volume-day work sets carry fatigue from earlier sets and read low
+    heavy = {s["date"] for s in sets if s["exercise_id"] == lift and s["set_type"] == "top"}
+    if sum(d in heavy for d in dates) >= 2:
+        excluded = list(excluded) + [(d, best[d][0], f"볼륨 날 세트(헤비 날 탑세트 우선)") for d in dates if d not in heavy]
+        dates = [d for d in dates if d in heavy]
+    dates = dates[:3]
     vals = [best[d][1] for d in dates]
     value = vals[0] if len(vals) == 1 else 0.6 * vals[0] + 0.4 * median(vals[1:])
     excluded = sorted({e for e in excluded if e[0] >= cutoff}, reverse=True)
