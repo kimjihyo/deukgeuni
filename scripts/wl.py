@@ -6,6 +6,7 @@
   wl.py prescribe --lift barbell_bench_press --reps 3 --rpe 8   ★ 처방 무게 (탑세트 기준 e1RM + 개인 보정, 근거 표시)
   wl.py estimate [--lift ID]              처방에 쓰는 e1RM 추정과 근거 세트·제외 세트
   wl.py fatigue                           피로 신호 판정 (같은 조건 세트끼리만 비교)
+  wl.py adherence [--days 28]             계획 이행: 처방보다 무겁게·RPE 상한 초과·횟수 미달·건너뛴 세션·RPE 미보고
   wl.py e1rm [--lift ID] [--all]          3대 e1RM 추이(참고) + 현재 추정치
   wl.py pct 3 8                           RTS 표: 3회 @RPE8 = 몇 %
   wl.py load 200 3 8 [--step 5]           e1RM 숫자를 직접 넣어 계산 (보조운동 등. 3대는 prescribe를 쓴다)
@@ -123,6 +124,11 @@ def cmd_estimate(a, st):
 
 def cmd_prescribe(a, st):
     print(estimate_mod.prescribe(st.rows("sets"), a.lift, a.reps, a.rpe, a.step, a.as_of))
+
+
+def cmd_adherence(a, st):
+    from wlcore.adherence import adherence
+    print(adherence(st.rows("sets"), st.rows("sessions"), a.as_of, a.days))
 
 
 def cmd_fatigue(a, st):
@@ -332,6 +338,7 @@ def build_parser() -> argparse.ArgumentParser:
     x = sp.add_parser("prescribe"); x.add_argument("--lift", required=True); x.add_argument("--reps", type=int, required=True)
     x.add_argument("--rpe", type=float, required=True); x.add_argument("--step", type=float, default=5); x.add_argument("--as-of"); x.set_defaults(f=cmd_prescribe)
     x = sp.add_parser("fatigue"); x.add_argument("--as-of"); x.set_defaults(f=cmd_fatigue)
+    x = sp.add_parser("adherence"); x.add_argument("--as-of"); x.add_argument("--days", type=int, default=28); x.set_defaults(f=cmd_adherence)
     x = sp.add_parser("load"); x.add_argument("e1rm", type=float); x.add_argument("reps", type=float); x.add_argument("rpe", type=float); x.add_argument("--step", type=float, default=5); x.set_defaults(f=cmd_load)
 
     ss = sp.add_parser("session").add_subparsers(dest="sub", required=True)

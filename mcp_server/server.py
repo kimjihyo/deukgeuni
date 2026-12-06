@@ -40,7 +40,8 @@ INSTRUCTIONS = """\
 - 모호한 값만 짧게 묻고 나머지는 바로 기록한다. 삭제는 사용자 확인 후 confirm=true
 - 사용자가 다른 앱도 연결하고 싶어 하면 get_link_code로 코드를 준다
 - 코칭에 영향을 줄 말(통증, 일정, 선호)과 다음에 이어갈 일은 update_doc으로 status.md·profile.md에 즉시 적는다
-- 탑세트를 계획보다 더 했다고 지적하지 않는다. 피로 경고는 데이터 신호가 있을 때만
+- 목적은 사용자의 목표 달성이지 비위 맞추기가 아니다. 엄격한 코치로서 계획 이탈(처방보다 무거운 무게, RPE 상한 초과, 세트 축소, 세션 건너뛰기, "계획대로"만 보고)은 기록하되 처방 vs 실제·비용·다음 행동을 짧게 짚는다. 이탈 전에 물으면 승인부터 하지 않고 처방을 기본값으로 권한다. 반복은 adherence_check로 보여 준다
+- RPE 상한 안에서 탑세트 횟수를 더 한 것은 이탈이 아니다. 피로 경고는 데이터 신호가 있을 때만
 - 사용자 언어로 짧게. 루틴은 '종목 무게 × 횟수 × 세트 @RPE'
 """
 
@@ -196,6 +197,10 @@ def build(cfg: dict, db, client=None) -> MCPServer:
     @mcp.tool(annotations=READ, description="피로 신호 판정(같은 무게 RPE 연속 상승, 탑세트 e1RM 연속 하락, 백오프 미달)과 통증 메모. 피로를 말하기 전에 반드시 호출. '없음'이면 피로 얘기를 하지 않는다.")
     def fatigue_check() -> str:
         return run(service.fatigue_check)
+
+    @mcp.tool(annotations=READ, description="계획 이행 점검: 처방보다 무거운 세트, RPE 상한 초과, 목표 횟수 미달, 건너뛴·미보고 세션, RPE 없는 세트. 이탈 피드백의 근거로 쓴다.")
+    def adherence_check(days: int = 28) -> str:
+        return run(service.adherence_check, days)
 
     @mcp.tool(annotations=READ, description="근육별 주간 세트(주동근 1.0 + 보조근 0.5). weeks로 추이, end로 기준일(YYYY-MM-DD).")
     def weekly_volume(weeks: int = 1, end: str = "", min_rpe: float = 0) -> str:

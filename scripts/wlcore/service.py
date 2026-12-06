@@ -237,6 +237,11 @@ def strength_estimate(store: Store, lift: str | None = None) -> str:
     return run_wl(store, ["estimate"] + (["--lift", lift] if lift else []))
 
 
+def adherence_check(store: Store, days: int = 28) -> str:
+    from .adherence import adherence
+    return adherence(store.rows("sets"), store.rows("sessions"), None, days)
+
+
 def fatigue_check(store: Store) -> str:
     from . import estimate as est
     return est.fatigue(store.rows("sets"), store.rows("sessions"))

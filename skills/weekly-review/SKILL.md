@@ -12,6 +12,7 @@ description: "한 주를 돌아보거나 진행 상황을 물을 때. e1RM·부�
 ```bash
 wl.py estimate                  # 처방에 쓰는 3대 e1RM 추정 + 근거 세트
 wl.py fatigue                   # 피로 신호 판정 (이 결과만 보고 피로를 말한다)
+wl.py adherence                 # 계획 이행: 처방 이탈·건너뛴 세션·RPE 미보고
 wl.py volume --weeks 4          # 부위별 주간 세트 추이
 wl.py show <날짜>               # 이번 주 세션들
 ```
