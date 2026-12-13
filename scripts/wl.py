@@ -18,6 +18,7 @@
   wl.py set add 2026-11-21 barbell_back_squat 145x3@8 --times 4 --type backoff
   wl.py set add 2026-11-01 barbell_deadlift 230x0 --type top --note "실패: 그립"   (실패 = 0회, RPE 없음)
   wl.py set add 2026-11-11 chest_supported_tbar_row x10@8 --times 2              (무게 모름)
+  wl.py set add 2026-12-12 leg_extension 80x? --times 2 --note "횟수·RPE 모름"     (횟수 모름)
   wl.py set edit 2026-11-21 barbell_back_squat 2 rpe=8.5
   wl.py set rm 2026-11-21 barbell_back_squat 2 --yes
   wl.py exercise add exercise_id=hack_squat name_ko="핵 스쿼트" pattern=스쿼트 increment_kg=5
@@ -70,15 +71,15 @@ def kv(pairs: list[str]) -> dict:
     return out
 
 
-SPEC = re.compile(r"^(?P<w>-?\d+(?:\.\d+)?)?x(?P<r>\d+)(?:@(?P<rpe>\d+(?:\.\d+)?))?$")
+SPEC = re.compile(r"^(?P<w>-?\d+(?:\.\d+)?)?x(?P<r>\d+|\?)(?:@(?P<rpe>\d+(?:\.\d+)?))?$")
 TARGET = re.compile(r"^(?P<w>-?\d+(?:\.\d+)?)?x(?P<r>[\d+\-]+)(?:@(?P<rpe>\d+(?:\.\d+)?))?$")
 
 
 def parse_spec(s: str, rx=SPEC) -> tuple:
     m = rx.match(s.replace("×", "x").replace("X", "x").replace(" ", ""))
     if not m:
-        raise SystemExit(f"'{s}': 무게x횟수@RPE 형식이어야 함 (예: 160x4@9, x10@8, 230x0)")
-    return m["w"], m["r"], m["rpe"]
+        raise SystemExit(f"'{s}': 무게x횟수@RPE 형식이어야 함 (예: 160x4@9, x10@8, 230x0, 80x? = 횟수 모름)")
+    return m["w"], (None if m["r"] == "?" else m["r"]), m["rpe"]
 
 
 def session_of(st: Store, sid: str) -> dict:

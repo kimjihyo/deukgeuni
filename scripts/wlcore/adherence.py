@@ -33,7 +33,7 @@ def adherence(sets: list[dict], sessions: list[dict], as_of: str | None = None, 
         mr = _min_reps(s["target_reps"])
         if mr and s["reps"] is not None and s["reps"] < mr:
             short.append(f"{tag} (목표 {s['target_reps']}회)")
-        if s["rpe"] is None and s["reps"]:
+        if s["rpe"] is None and s["reps"] != 0:  # 0 reps = failed attempt (no RPE by convention); None = reps unknown
             no_rpe.append(tag)
         elif s["note"] and ASSUMED in s["note"]:
             assumed.append(tag)
