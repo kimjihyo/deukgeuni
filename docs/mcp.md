@@ -106,6 +106,10 @@ PUBLIC_URL=https://bot.example.com WL_MONGO_URI=... python -m mcp_server serve  
 ```
 배포는 텔레그램 봇과 같은 서버: [`deploy-telegram.md`](deploy-telegram.md) (Caddy가 `/mcp`, OAuth 경로, `/login`을 8081로 보낸다).
 
+## TypeScript 판
+
+같은 서버를 TypeScript로 옮긴 것이 [`mcp_node/`](../mcp_node/README.md)에 있다. 도구·로그인·데이터베이스가 같고, Cloudflare Workers와 Node에서 돈다.
+
 ## 테스트
 
 ```bash

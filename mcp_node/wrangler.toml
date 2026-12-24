@@ -1,0 +1,21 @@
+# Cloudflare Workers config for the 득근이 MCP server.
+#   npx wrangler secret put WL_MONGO_URI      # MongoDB Atlas connection string (never in this file)
+#   npx wrangler deploy
+name = "deukgeuni-mcp"
+main = "src/worker.ts"
+compatibility_date = "2026-11-27"
+compatibility_flags = ["nodejs_compat"]
+
+# Run the Worker near MongoDB Atlas instead of near the caller (Claude's servers): every tool call
+# makes several database round trips, so this matters more than being close to the app.
+[placement]
+mode = "smart"
+
+[build]
+command = "npm run gen"
+
+[vars]
+PUBLIC_URL = "https://deukgeuni-mcp.example.workers.dev"   # set to the Worker's real address before deploying
+WL_MONGO_DB = "deukgeuni"
+TIMEZONE = "Asia/Seoul"
+SIGNUP_MODE = "open"
