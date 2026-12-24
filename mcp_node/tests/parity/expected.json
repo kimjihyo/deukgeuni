@@ -1,0 +1,1030 @@
+{
+ "logging": [
+  "세션 2026-12-24 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-24]  — done \n  스쿼트\n     1. top     160x4@9  e1RM 185",
+  "ERR: [중복?] 2026-12-24 barbell_back_squat에 똑같은 세트가 이미 있음. 같은 보고를 다시 보낸 거면 그대로 두고, 실제로 더 한 세트면 allow_duplicate=true로 다시 호출",
+  "세션 2026-12-24에 추가\nbarbell_back_squat: 세트 2–2 추가 (1개)\n[2026-12-24]  — done \n  스쿼트\n     1. top     160x4@9  e1RM 185\n     2. top     160x4@9  e1RM 185",
+  "세션 2026-12-24에 추가\nbarbell_back_squat: 세트 3–3 추가 (1개)\n[2026-12-24]  — done \n  스쿼트\n     1. top     160x4@9  e1RM 185\n     2. top     160x4@9  e1RM 185\n     3. top     160x4@9.5  e1RM 182",
+  [
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 4,
+    "rpe": 9,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 2,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 4,
+    "rpe": 9,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 3,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 4,
+    "rpe": 9.5,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   }
+  ],
+  "ERR: 2027-12-24는 미래 날짜 (오늘 2026-12-24). 계획이면 plan_sessions를 쓸 것",
+  "ERR: 운동 'nope' 없음 — find_exercise로 찾거나 add_exercise로 추가",
+  "ERR: 날짜 '2026-13-01'는 YYYY-MM-DD 형식이어야 함",
+  "ERR: 운동 'leg_extension' 없음 — find_exercise로 찾거나 add_exercise로 추가",
+  "ERR: 운동 'leg_extension' 없음 — find_exercise로 찾거나 add_exercise로 추가",
+  "세션 2026-12-20 새로 만듦\nchest_supported_tbar_row: 세트 1–2 추가 (2개)\n[2026-12-20]  — done \n  체스트 서포티드 티바 로우\n     1. work    ?x10@8\n     2. work    ?x10@8",
+  "세션 2026-12-20에 추가\nbarbell_bench_press: 세트 1–4 추가 (4개)\n[2026-12-20]  — done \n  벤치프레스\n     1. top     102.5x5@8  e1RM 126  — 기분 좋음\n     2. backoff 92.5x5@7.5  e1RM 116\n     3. backoff 92.5x5@7.5  e1RM 116\n     4. backoff 92.5x5@7.5  e1RM 116\n  체스트 서포티드 티바 로우\n     1. work    ?x10@8\n     2. work    ?x10@8\n처방과 다름: 102.5×5@8: 처방 100kg보다 무거움",
+  "[2026-12-20]  — done \n  벤치프레스\n     1. top     102.5x5@8  e1RM 126  — 기분 좋음\n     2. backoff 92.5x5@7.5  e1RM 116\n     3. backoff 92.5x5@7.5  e1RM 116\n     4. backoff 92.5x5@7.5  e1RM 116\n  체스트 서포티드 티바 로우\n     1. work    ?x10@8\n     2. work    ?x10@8",
+  "[2026-12-24]  — done \n  스쿼트\n     1. top     160x4@9  e1RM 185\n     2. top     160x4@9  e1RM 185\n     3. top     160x4@9.5  e1RM 182",
+  "2026-12-20 #1 top 102.5x5@8 — 기분 좋음\n2026-12-20 #2 backoff 92.5x5@7.5\n2026-12-20 #3 backoff 92.5x5@7.5\n2026-12-20 #4 backoff 92.5x5@7.5",
+  "2026-12-20 #3 backoff 92.5x5@7.5\n2026-12-20 #4 backoff 92.5x5@7.5",
+  "수정: 2026-12-20 barbell_bench_press #1 (reps: 5 → 6, note: 기분 좋음 → 정정)",
+  "ERR: 바꿀 수 없는 필드: ['date']",
+  "ERR: 해당 세트 없음",
+  "ERR: 저장 안 함 — 검사 실패:\n  sets['2026-12-20', 'barbell_bench_press', 2]: RPE 8.3 범위(5–10)/0.5 단위 아님",
+  "ERR: 삭제는 사용자 확인을 받은 뒤 confirm=true로 다시 호출",
+  "1행 삭제",
+  "해당 세트 없음",
+  "피로 신호: 없음 — 피로 경고·볼륨 감소를 하지 않는다",
+  "계획 이행 (2026-11-26 ~ 2026-12-24)\n  세션: 완료 2 / 건너뜀 0 / 미보고 0\n  3대 탑세트: 4개 중 처방 이탈 1개 (무게 초과 또는 RPE 상한 초과)\n  RPE 없는 세트 0개, '계획대로'로만 보고된 세트 0개 (RPE·횟수가 추정값)\n- 처방보다 무겁게: 1\n    2026-12-20 barbell_bench_press 102.5x6@8 (처방 100kg)",
+  "== 2026-12-18 ~ 2026-12-24  (작업 세트 8개) ==\n  가슴         3.0  ###\n  삼두         3.0  ###\n  대퇴사두       3.0  ###\n  둔근         3.0  ###\n  상부등        2.0  ##\n  광배         2.0  ##\n  전면삼각       1.5  ##\n  내전근        1.5  ##\n  척추기립근      1.5  ##\n  이두         1.0  #\n  후면삼각       1.0  #",
+  "== 2026-12-11 ~ 2026-12-17  (작업 세트 0개, RPE ≥ 7.5) ==\n\n== 2026-12-18 ~ 2026-12-24  (작업 세트 8개, RPE ≥ 7.5) ==\n  가슴         3.0  ###\n  삼두         3.0  ###\n  대퇴사두       3.0  ###\n  둔근         3.0  ###\n  상부등        2.0  ##\n  광배         2.0  ##\n  전면삼각       1.5  ##\n  내전근        1.5  ##\n  척추기립근      1.5  ##\n  이두         1.0  #\n  후면삼각       1.0  #",
+  "[실패 1] Invalid isoformat string: 'bad'",
+  "== barbell_back_squat ==\n  2026-12-24  160x4@9        e1RM  185.4\n  현재 추정(탑세트 기준, 처방에 쓰는 값): 185.4  | 위 표의 최고 185.4\n  (위 표는 모든 세트를 섞은 참고값. 처방은 `wl.py prescribe --lift`)\n\n== barbell_bench_press ==\n  2026-12-20  102.5x6@8      e1RM  130.4\n\n== barbell_deadlift ==\n\n합계 ≈ 185 kg (탑세트 기준 추정의 합)",
+  "== barbell_bench_press ==\n  2026-12-20  102.5x6@8      e1RM  130.4",
+  "처방 barbell_back_squat: 160 kg × 3 @8   (계산 160.0 kg)\n  이 무게의 예상 RPE 8.0 (차트 8.0 + 개인 보정 +0.0)\nbarbell_back_squat: e1RM 추정 185.4\n  근거 2026-12-24 160x4@9 → 185.4",
+  "barbell_deadlift: 기준이 될 탑세트 없음 (1–5회, RPE 6.5 이상)\n→ 처방 불가: 먼저 RPE를 적은 탑세트 기록이 필요",
+  "barbell_bench_press: 기준이 될 탑세트 없음 (1–5회, RPE 6.5 이상)\n→ 처방 불가: 먼저 RPE를 적은 탑세트 기록이 필요",
+  "172.6 kg → 처방 175 kg",
+  "97.2 kg → 처방 97.5 kg",
+  "barbell_back_squat             스쿼트  (백스쿼트, 바벨 스쿼트, SQ)",
+  "chest_supported_tbar_row       체스트 서포티드 티바 로우  (티바 로우, 티비로우, T바 로우)",
+  "(출력 없음)",
+  "exercise_id\tname_ko\tcategory\tpattern\tequipment\tload_type\tprimary_muscles\tsecondary_muscles\tincrement_kg\taliases\nbarbell_back_squat\t스쿼트\t대회종목\t스쿼트\t바벨\t중량\t대퇴사두;둔근\t내전근;척추기립근\t5\t백스쿼트, 바벨 스쿼트, SQ\nbarbell_bench_press\t벤치프레스\t대회종목\t수평밀기\t바벨\t중량\t가슴;삼두\t전면삼각\t5\t벤치, 벤치 프레스, BP\nbarbell_curl\t바벨컬\t보조\t고립\t바벨\t중량\t이두\t전완\t5\t바벨 컬\nbarbell_deadlift\t데드리프트\t대회종목\t힌지\t바벨\t중량\t둔근;햄스트링;척추기립근\t대퇴사두;상부등;전완\t5\t데드, 컨벤셔널 데드리프트, DL\ncable_triceps_pushdown\t케이블 푸시 다운\t보조\t고립\t케이블\t중량\t삼두\t\t5\t푸시다운, 푸쉬다운\nchest_supported_row\t체스트 서포티드 로우\t보조\t수평당기기\t머신\t중량\t상부등;광배\t후면삼각;이두\t5\t체서로, 체스트서포티드로우\nchest_supported_tbar_row\t체스트 서포티드 티바 로우\t보조\t수평당기기\t머신\t중량\t상부등;광배\t이두;후면삼각\t5\t티바 로우, 티비로우, T바 로우\ndumbbell_curl\t덤벨컬\t보조\t고립\t덤벨\t중량\t이두\t전완\t1\t덤벨 컬, 얼터네이트 덤벨컬\ndumbbell_hammer_curl\t해머 컬\t보조\t고립\t덤벨\t중량\t이두\t전완\t2\t해머컬, 덤벨 해머컬\ndumbbell_lateral_raise\t사이드 레터럴 레이즈\t보조\t고립\t덤벨\t중량\t측면삼각\t\t1\t사레레, 레터럴 레이즈, 사이드 레이즈\nincline_dumbbell_press\t인클라인 덤벨 프레스\t보조\t수평밀기\t덤벨\t중량\t가슴\t전면삼각;삼두\t2\t인클라인 덤벨, 인클라인 프레스\nleg_curl\t레그컬\t보조\t고립\t머신\t중량\t햄스트링\t\t5\t레그 컬, 라잉 레그컬, 시티드 레그컬\nleg_press\t레그프레스\t보조\t스쿼트\t머신\t중량\t대퇴사두;둔근\t내전근\t5\t레그 프레스\nlying_triceps_extension\t라잉 트라이셉스 익스텐션\t보조\t고립\t바벨\t중량\t삼두\t\t5\t스컬크러셔, 라잉 익스텐션\nmachine_high_row\t머신 하이 로우\t보조\t수직당기기\t머신\t중량\t광배;상부등\t이두;후면삼각\t5\t하이 로우, 하이로우\noverhead_press\t오버헤드 프레스\t보조\t수직밀기\t바벨\t중량\t전면삼각;삼두\t측면삼각;상부등\t5\tOHP, 밀리터리 프레스, 스탠딩 프레스\noverhead_triceps_extension\t오버헤드 트라이셉스 익스텐션\t보조\t고립\t기타\t중량\t삼두\t\t2\t오버헤드 익스텐션\npaused_bench_press\t정지 벤치 프레스\t변형\t수평밀기\t바벨\t중량\t가슴;삼두\t전면삼각\t5\t정지 벤치, 포즈 벤치, 퍼즈 벤치, 정지벤치\npull_up\t풀업\t보조\t수직당기기\t맨몸\t맨몸+추가\t광배\t이두;상부등\t2.5\t턱걸이, 웨이티드 풀업\nrear_delt_fly\t리어 델트 플라이\t보조\t고립\t머신\t중량\t후면삼각\t상부등\t5\t리어델트, 리버스 펙덱\nromanian_deadlift\t루마니안 데드리프트\t보조\t힌지\t바벨\t중량\t햄스트링;둔근\t척추기립근;전완\t5\tRDL, 루마니안 데드\nseated_cable_row_wide\t시티드 로우 와이드 그립\t보조\t수평당기기\t케이블\t중량\t상부등\t광배;후면삼각;이두\t5\t와이드 시티드 로우, 와이드 케이블 로우",
+  "세션 2026-12-20 수정: {'status': 'done', 'notes': \"좋은 날 'ok'\"}",
+  "session 2026-12-28 추가 (planned)",
+  "세션 2026-12-28 수정: {'status': 'skipped'}",
+  "운동 추가: hack_squat",
+  "ERR: 저장 안 함 — 검사 실패:\n  exercises['hack_squat']: 중복 키",
+  [
+   {
+    "session_id": "2026-12-20",
+    "date": "2026-12-20",
+    "block": null,
+    "program_day": null,
+    "title": null,
+    "status": "done",
+    "notes": "좋은 날 'ok'"
+   },
+   {
+    "session_id": "2026-12-24",
+    "date": "2026-12-24",
+    "block": null,
+    "program_day": null,
+    "title": null,
+    "status": "done",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-28",
+    "date": "2026-12-28",
+    "block": "C",
+    "program_day": "W1D3",
+    "title": "데드 헤비",
+    "status": "skipped",
+    "notes": null
+   }
+  ],
+  [
+   {
+    "date": "2026-12-20",
+    "session_id": "2026-12-20",
+    "exercise_id": "barbell_bench_press",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 102.5,
+    "reps": 6,
+    "rpe": 8,
+    "target_weight_kg": 100,
+    "target_reps": "5",
+    "target_rpe": 8,
+    "note": "정정"
+   },
+   {
+    "date": "2026-12-20",
+    "session_id": "2026-12-20",
+    "exercise_id": "barbell_bench_press",
+    "set_no": 2,
+    "set_type": "backoff",
+    "weight_kg": 92.5,
+    "reps": 5,
+    "rpe": 7.5,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-20",
+    "session_id": "2026-12-20",
+    "exercise_id": "barbell_bench_press",
+    "set_no": 3,
+    "set_type": "backoff",
+    "weight_kg": 92.5,
+    "reps": 5,
+    "rpe": 7.5,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-20",
+    "session_id": "2026-12-20",
+    "exercise_id": "chest_supported_tbar_row",
+    "set_no": 1,
+    "set_type": "work",
+    "weight_kg": null,
+    "reps": 10,
+    "rpe": 8,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-20",
+    "session_id": "2026-12-20",
+    "exercise_id": "chest_supported_tbar_row",
+    "set_no": 2,
+    "set_type": "work",
+    "weight_kg": null,
+    "reps": 10,
+    "rpe": 8,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 4,
+    "rpe": 9,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 2,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 4,
+    "rpe": 9,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 3,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 4,
+    "rpe": 9.5,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   }
+  ]
+ ],
+ "bad_set_saves_nothing": [
+  "계획 저장\n[2026-12-24] 세션\n  1. 스쿼트 100kg × 5회 × 1세트 @8  [barbell_back_squat]",
+  "ERR: 저장 안 함 — 검사 실패:\n  sets['2026-12-24', 'barbell_back_squat', 2]: RPE 8.3 범위(5–10)/0.5 단위 아님",
+  [],
+  [
+   {
+    "session_id": "2026-12-24",
+    "date": "2026-12-24",
+    "block": null,
+    "program_day": null,
+    "title": "세션",
+    "status": "planned",
+    "notes": null
+   }
+  ]
+ ],
+ "target_from_plan": [
+  "세션 2026-12-17 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  스쿼트\n     1. top     160x3@8  e1RM 185",
+  "계획 저장\n[2026-12-24] 세션\n  1. 스쿼트 탑 160kg × 3+회 × 1세트 @8  (최근 탑세트로 계산)  [barbell_back_squat]\n  2. 벤치프레스 5회 × 3세트 @7  (기준 기록 없음: RPE로 무게 찾기)  [barbell_bench_press]",
+  [
+   160,
+   "최근 탑세트로 계산"
+  ],
+  "세션 2026-12-24 → done\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-24] 세션 — done \n  스쿼트\n     1. top     175x3@9.5  e1RM 193\n처방과 다름: 175×3@9.5: 처방 160kg보다 무거움 / 175×3@9.5: RPE 상한 @8 초과\n남은 종목: 벤치프레스",
+  [
+   {
+    "date": "2026-12-17",
+    "session_id": "2026-12-17",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 160,
+    "reps": 3,
+    "rpe": 8,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": null
+   },
+   {
+    "date": "2026-12-24",
+    "session_id": "2026-12-24",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 175,
+    "reps": 3,
+    "rpe": 9.5,
+    "target_weight_kg": 160,
+    "target_reps": "3+",
+    "target_rpe": 8,
+    "note": null
+   }
+  ],
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: continue\n오늘 세션 진행 중. 아직 기록 없는 종목: 벤치프레스\n\n할 일 2: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록"
+ ],
+ "backoff_open": [
+  "계획 저장\n[2026-12-24] 세션\n  1. 스쿼트 탑 100kg × 3+회 × 1세트 @8  [barbell_back_squat]\n  2. 스쿼트 백오프 90kg × 5회 × 3세트 @7  [barbell_back_squat]\n  3. 레그컬 40kg × 12회 × 3세트 @8  [leg_curl]",
+  "세션 2026-12-24 → done\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-24] 세션 — done \n  스쿼트\n     1. top     100x3@8  e1RM 116\n남은 종목: 스쿼트 백오프, 레그컬",
+  "세션 2026-12-24에 추가\nbarbell_back_squat: 세트 2–2 추가 (1개)\n[2026-12-24] 세션 — done \n  스쿼트\n     1. top     100x3@8  e1RM 116\n     2. backoff 90x5@7  e1RM 115\n남은 종목: 레그컬",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: continue\n오늘 세션 진행 중. 아직 기록 없는 종목: 레그컬\n\n할 일 2: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록"
+ ],
+ "on_plan_no_deviation": [
+  "계획 저장\n[2026-12-24] 세션\n  1. 벤치프레스 100kg × 5회 × 3세트 @8  [barbell_bench_press]",
+  "세션 2026-12-24 → done\nbarbell_bench_press: 세트 1–1 추가 (1개)\n[2026-12-24] 세션 — done \n  벤치프레스\n     1. work    100x6@8  e1RM 127"
+ ],
+ "planning": [
+  "세션 2026-12-10 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-10]  — done \n  스쿼트\n     1. top     150x3@8  e1RM 174",
+  "계획 저장\n[2026-12-26] 세션\n  1. 스쿼트 탑 150kg × 3+회 × 1세트 @8  (최근 탑세트로 계산)  [barbell_back_squat]",
+  [
+   150,
+   "최근 탑세트로 계산"
+  ],
+  "세션 2026-12-20 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-20]  — done \n  스쿼트\n     1. top     170x3@8  e1RM 197",
+  [
+   160,
+   "최근 탑세트로 계산"
+  ],
+  "ERR: barbell_back_squat: 190kg × 3 @8는 계산 무게 160kg보다 한 단계 넘게 무거움. 무게를 비워 자동 계산에 맡기거나, 사용자가 이유를 알고 원하면 override_reason에 적을 것",
+  "계획 저장\n[2026-12-27] 세션\n  1. 스쿼트 165kg × 3회 × 1세트 @8  [barbell_back_squat]",
+  "계획 저장\n[2026-12-27] 세션\n  메모: 무거운 처방 이유: 시합 전 감각\n  1. 스쿼트 190kg × 3회 × 1세트 @8  [barbell_back_squat]",
+  "ERR: barbell_back_squat: 3대 운동은 목표 RPE가 필요",
+  "ERR: barbell_back_squat: 횟수 '3x' 형식 아님 (5, 3+, 8-12)",
+  "세션 2026-12-17 새로 만듦\nleg_press: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  레그프레스\n     1. work    150x10@8  e1RM 221",
+  "ERR: leg_press: 200kg × 10는 최근 기록보다 10% 넘게 무거움 (지난번 150kg). 낮추거나 override_reason에 이유를 적을 것",
+  "계획 저장\n[2026-12-28] 레그\n  1. 레그프레스 155kg × 10회 × 3세트 @8  [leg_press]",
+  "ERR: 운동 'nope' 없음 — find_exercise로 찾거나 add_exercise로 추가",
+  "ERR: 같은 날짜가 두 번 있음",
+  "ERR: 2026-12-20: 지난 날짜는 계획할 수 없음 (오늘 2026-12-24)",
+  "ERR: 2026-12-20: 지난 날짜는 계획할 수 없음 (오늘 2026-12-24)",
+  "세션 2026-12-24 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-24]  — done \n  스쿼트\n     1. work    100x5@8  e1RM 123",
+  "ERR: 2026-12-24: 이미 운동 기록이 있는 날. 다른 날짜로 계획할 것",
+  [
+   {
+    "session_id": "2026-12-10",
+    "date": "2026-12-10",
+    "block": null,
+    "program_day": null,
+    "title": null,
+    "status": "done",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-17",
+    "date": "2026-12-17",
+    "block": null,
+    "program_day": null,
+    "title": null,
+    "status": "done",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-20",
+    "date": "2026-12-20",
+    "block": null,
+    "program_day": null,
+    "title": null,
+    "status": "done",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-24",
+    "date": "2026-12-24",
+    "block": null,
+    "program_day": null,
+    "title": null,
+    "status": "done",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-26",
+    "date": "2026-12-26",
+    "block": null,
+    "program_day": null,
+    "title": "세션",
+    "status": "planned",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-27",
+    "date": "2026-12-27",
+    "block": null,
+    "program_day": null,
+    "title": "세션",
+    "status": "planned",
+    "notes": "무거운 처방 이유: 시합 전 감각"
+   },
+   {
+    "session_id": "2026-12-28",
+    "date": "2026-12-28",
+    "block": null,
+    "program_day": null,
+    "title": "레그",
+    "status": "planned",
+    "notes": null
+   }
+  ],
+  [
+   {
+    "session_id": "2026-12-26",
+    "item_no": 1,
+    "exercise_id": "barbell_back_squat",
+    "set_type": "top",
+    "sets": 1,
+    "reps": "3+",
+    "rpe": 8,
+    "weight_kg": null,
+    "note": null
+   },
+   {
+    "session_id": "2026-12-27",
+    "item_no": 1,
+    "exercise_id": "barbell_back_squat",
+    "set_type": "work",
+    "sets": 1,
+    "reps": "3",
+    "rpe": 8,
+    "weight_kg": 190,
+    "note": null
+   },
+   {
+    "session_id": "2026-12-28",
+    "item_no": 1,
+    "exercise_id": "leg_press",
+    "set_type": "work",
+    "sets": 3,
+    "reps": "10",
+    "rpe": 8,
+    "weight_kg": 155,
+    "note": null
+   }
+  ],
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: rest\n오늘 운동 끝. 다음은 12/26(토) 세션",
+  "오늘: 2026-12-27 (일)\n먼저 연락: 예\n\n할 일 1: ask_result\n결과를 모르는 세션: 12/26(토) 세션. 했으면 핵심 세트의 무게·횟수·RPE를 물어 log_sets, 못 했으면 adjust_plan(move 또는 skip)\n\n할 일 2: train_today\n오늘 운동하는 날\n[2026-12-27] 세션\n  메모: 무거운 처방 이유: 시합 전 감각\n  1. 스쿼트 190kg × 3회 × 1세트 @8  [barbell_back_squat]"
+ ],
+ "move_and_skip": [
+  "계획 저장\n[2026-12-23] 벤치\n  1. 벤치프레스 60kg × 5회 × 3세트 @8  [barbell_bench_press]",
+  "12/23(수) → 12/25(금)\n[2026-12-25] 벤치\n  1. 벤치프레스 60kg × 5회 × 3세트 @8  [barbell_bench_press]",
+  [
+   {
+    "session_id": "2026-12-23",
+    "date": "2026-12-23",
+    "block": null,
+    "program_day": null,
+    "title": "벤치",
+    "status": "skipped",
+    "notes": "못 함 (야근) → 2026-12-25로 옮김"
+   },
+   {
+    "session_id": "2026-12-25",
+    "date": "2026-12-25",
+    "block": null,
+    "program_day": null,
+    "title": "벤치",
+    "status": "planned",
+    "notes": null
+   }
+  ],
+  [
+   {
+    "session_id": "2026-12-25",
+    "item_no": 1,
+    "exercise_id": "barbell_bench_press",
+    "set_type": "work",
+    "sets": 3,
+    "reps": "5",
+    "rpe": 8,
+    "weight_kg": 60,
+    "note": null
+   }
+  ],
+  "계획 저장\n[2026-12-26] 벤치2 · C W1D2\n  메모: 메모\n  1. 벤치프레스 60kg × 5회 × 3세트 @8  [barbell_bench_press]",
+  "계획 저장\n[2026-12-27] 데드\n  1. 데드리프트 100kg × 5회 × 1세트 @8  [barbell_deadlift]",
+  "ERR: 2026-12-27에 이미 '데드'(planned)가 있음. 우선순위가 낮은 쪽을 먼저 옮기거나 건너뛸 것 (docs/principles/scheduling.md)",
+  "ERR: 2026-12-20: 지난 날짜로는 옮길 수 없음",
+  "12/26(토) → 12/28(월)\n[2026-12-28] 벤치2 · C W1D2\n  메모: 메모\n  1. 벤치프레스 60kg × 5회 × 3세트 @8  [barbell_bench_press]",
+  "ERR: 2026-12-01: 세션 없음",
+  "12/27(일) 데드 건너뜀으로 기록",
+  "ERR: 2026-12-27: 계획 상태가 아님 (skipped)",
+  [
+   {
+    "session_id": "2026-12-23",
+    "date": "2026-12-23",
+    "block": null,
+    "program_day": null,
+    "title": "벤치",
+    "status": "skipped",
+    "notes": "못 함 (야근) → 2026-12-25로 옮김"
+   },
+   {
+    "session_id": "2026-12-25",
+    "date": "2026-12-25",
+    "block": null,
+    "program_day": null,
+    "title": "벤치",
+    "status": "planned",
+    "notes": null
+   },
+   {
+    "session_id": "2026-12-27",
+    "date": "2026-12-27",
+    "block": null,
+    "program_day": null,
+    "title": "데드",
+    "status": "skipped",
+    "notes": "건너뜀: 출장"
+   },
+   {
+    "session_id": "2026-12-28",
+    "date": "2026-12-28",
+    "block": "C",
+    "program_day": "W1D2",
+    "title": "벤치2",
+    "status": "planned",
+    "notes": "메모"
+   }
+  ],
+  "오늘: 2026-12-24 (목)\n먼저 연락: 예\n\n할 일 1: onboarding\n처음 온 사용자. 짧게 인사하고 skills/onboarding/SKILL.md 3단계부터. 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음'), 3대 최근 무거운 세트 (모르면 '모름'). 답은 save_onboarding으로 저장",
+  "계획 이행 (2026-12-03 ~ 2026-12-31)\n  세션: 완료 0 / 건너뜀 2 / 미보고 2\n  3대 탑세트: 0개 중 처방 이탈 0개 (무게 초과 또는 RPE 상한 초과)\n  RPE 없는 세트 0개, '계획대로'로만 보고된 세트 0개 (RPE·횟수가 추정값)\n- 건너뛴 세션: 2\n    2026-12-23 벤치\n    2026-12-27 데드\n- 미보고 세션: 2\n    2026-12-25 벤치\n    2026-12-28 벤치2"
+ ],
+ "deload": [
+  "세션 2026-12-17 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  스쿼트\n     1. top     150x3@8  e1RM 174",
+  "계획 저장\n[2026-12-26] 세션\n  1. 스쿼트 150kg × 3+회 × 5세트 @8.5  [barbell_back_squat]\n  2. 레그컬 40kg × 12회 × 3세트 @9  [leg_curl]",
+  "디로드 적용 (2026-12-24~2026-12-30, 세트 절반·RPE 7 이하)\n[2026-12-26] 세션\n  메모: 디로드\n  1. 스쿼트 145kg × 3회 × 3세트 @7  (최근 탑세트로 계산)  [barbell_back_squat]\n  2. 레그컬 40kg × 12회 × 2세트 @7  [leg_curl]",
+  [
+   {
+    "session_id": "2026-12-26",
+    "item_no": 1,
+    "exercise_id": "barbell_back_squat",
+    "set_type": "work",
+    "sets": 3,
+    "reps": "3",
+    "rpe": 7,
+    "weight_kg": null,
+    "note": null
+   },
+   {
+    "session_id": "2026-12-26",
+    "item_no": 2,
+    "exercise_id": "leg_curl",
+    "set_type": "work",
+    "sets": 2,
+    "reps": "12",
+    "rpe": 7,
+    "weight_kg": 40,
+    "note": null
+   }
+  ],
+  [
+   145,
+   "최근 탑세트로 계산"
+  ],
+  "ERR: 2026-12-24~2026-12-30에 디로드로 바꿀 계획이 없음 (종목이 등록된 세션만, 이미 디로드면 제외)",
+  "ERR: 디로드 기간은 오늘 이후여야 하고 끝이 시작보다 빠를 수 없음"
+ ],
+ "pain": [
+  "세션 2026-12-17 새로 만듦\nbarbell_bench_press: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  벤치프레스\n     1. top     100x3@7  e1RM 119",
+  "통증 기록: 어깨 4/10 (12/10(목)부터)\n  증량 멈춤: barbell_bench_press",
+  "통증 기록: 어깨 4/10 (12/10(목)부터)\n  증량 멈춤: barbell_bench_press\n  전문가(의사·물리치료사) 확인을 권할 것. 진단하지 않는다",
+  "ERR: barbell_bench_press: 통증 기록('어깨')이 있어 지난번 100kg보다 올릴 수 없음. 나았으면 report_pain(resolved=true) 먼저",
+  "계획 저장\n[2026-12-26] 세션\n  1. 벤치프레스 100kg × 1회 × 1세트 @9  (통증 기록 때문에 지난번 무게로 제한)  [barbell_bench_press]",
+  [
+   100,
+   "통증 기록 때문에 지난번 무게로 제한"
+  ],
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: rest\n쉬는 날. 다음은 12/26(토) 세션\n\n주의\n- 통증: 어깨 4/10, 12/10(목)부터. 먼저 상태를 물을 것\n- 마지막 운동이 7일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것",
+  "ERR: 진행 중인 '무릎' 통증 기록이 없음 (있는 것: ['어깨'])",
+  "'어깨' 통증 해제. 증량 제한도 풀림. 첫 세션은 평소보다 가볍게 시작하고 반응을 물을 것",
+  [
+   115,
+   "최근 탑세트로 계산"
+  ],
+  "통증 기록: 허리 8/10 (12/24(목)부터)\n  증량 멈춤: barbell_deadlift\n  전문가(의사·물리치료사) 확인을 권할 것. 진단하지 않는다",
+  "ERR: barbell_deadlift: '허리' 통증이 심해(8/10) 계획에 넣지 않음. 대체 종목(skills/exercise-swap)과 전문가 확인을 안내할 것",
+  "ERR: 심한 정도(1–10)를 물어본 뒤 severity로 넣을 것",
+  "ERR: 운동 ['nope'] 없음 — find_exercise로 id를 찾을 것",
+  "ERR: 부위가 비었음",
+  "통증 기록: 손목 2/10 (12/24(목)부터)\n  관련 운동이 비어 있어 증량 제한이 걸리지 않음 — 어떤 동작에서 아픈지 물을 것",
+  [
+   {
+    "pain_id": "2026-12-10-1",
+    "date": "2026-12-10",
+    "area": "어깨",
+    "severity": 4,
+    "status": "resolved",
+    "exercises": "barbell_bench_press",
+    "resolved_date": "2026-12-24",
+    "note": null
+   },
+   {
+    "pain_id": "2026-12-24-1",
+    "date": "2026-12-24",
+    "area": "허리",
+    "severity": 8,
+    "status": "active",
+    "exercises": "barbell_deadlift",
+    "resolved_date": null,
+    "note": null
+   },
+   {
+    "pain_id": "2026-12-24-2",
+    "date": "2026-12-24",
+    "area": "손목",
+    "severity": 2,
+    "status": "active",
+    "exercises": null,
+    "resolved_date": null,
+    "note": null
+   }
+  ],
+  "피로 신호: 없음 — 피로 경고·볼륨 감소를 하지 않는다"
+ ],
+ "onboarding": [
+  "오늘: 2026-12-24 (목)\n먼저 연락: 예\n\n할 일 1: onboarding\n처음 온 사용자. 짧게 인사하고 skills/onboarding/SKILL.md 3단계부터. 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음'), 3대 최근 무거운 세트 (모르면 '모름'). 답은 save_onboarding으로 저장",
+  "===== profile.md =====\n# 사용자 프로필\n\n> 에이전트가 첫 대화에서 인터뷰로 채우고, 사용자가 알려줄 때마다 날짜와 함께 갱신한다.\n\n## 목표 유형\n\n- goal: powerbuilding   # powerbuilding | powerlifting | bodybuilding (docs/goals/)\n\n## 기본\n\n- 운동 경력:\n- 부상·통증 이력:\n- 목표 (근력/근비대/둘 다, 목표 기록, 기한):\n- 현재 1RM 또는 최근 무거운 세트 (스쿼트 / 벤치 / 데드):\n\n## 일정·시간\n\n- 주당 운동 가능 요일:\n- 세션당 가능 시간 / 평일·주말 차이:\n- 1RM 테스트 선호 요일:\n\n## 장비·종목\n\n- 바벨 최소 증량 (예: 2.5kg, 5kg):\n- 사용 가능한 머신·덤벨:\n- 스트랩·벨트 사용 여부:\n- 약점 부위:\n- 선호·기피 운동:\n- 기구별 무게 기록 규칙 (예: 양쪽에 원판을 따로 끼우는 머신은 한쪽 무게):\n\n## 훈련 스타일\n\n- 탑세트를 계획보다 더 하는 편인지:\n- 하지 말아 줬으면 하는 것:\n\n## e1RM 해석\n\n- (기록이 쌓이면) 고반복·저반복 중 어느 쪽에 강한지\n\n## 소통\n\n- 언어·말투:\n- 기록을 보내는 방식:\n\n\n===== status.md =====\n# 현재 상태\n\n> 매 기록·계획 후 갱신. 새 세션의 에이전트는 이 파일부터 읽는다.\n\n**마지막 갱신**:\n**현재 블록**: (없음 — 온보딩 후 `blocks/`에 첫 블록 작성)\n**현재 e1RM**: `python3 scripts/wl.py e1rm`\n\n## 다음 세션\n\n-\n\n## 결과 미보고 (물어볼 것)\n\n-\n\n## 미해결 질문\n\n-\n\n## 메모\n\n-\n\n\n===== 현재 블록 =====\n(블록 없음)",
+  "저장: 목표, 주당 운동 가능 요일\n아직 물을 것: 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음'), 3대 최근 무거운 세트 (모르면 '모름') (한 번에 2–3개씩)",
+  "저장: 운동 경력, 세션당 가능 시간 / 평일·주말 차이, 부상·통증 이력, 바벨 최소 증량, 현재 1RM 또는 최근 무거운 세트\n  barbell_back_squat e1RM 추정 140kg\n  barbell_bench_press e1RM 추정 101kg\n온보딩 완료. skills/plan-block/SKILL.md로 첫 블록을 짜고 plan_sessions로 첫 주를 등록할 것 (첫 블록은 탑세트 RPE 상한 −0.5)",
+  "# 사용자 프로필\n\n> 에이전트가 첫 대화에서 인터뷰로 채우고, 사용자가 알려줄 때마다 날짜와 함께 갱신한다.\n\n## 목표 유형\n\n- goal: powerbuilding   # powerbuilding | powerlifting | bodybuilding (docs/goals/)\n\n## 기본\n\n- 운동 경력: 3년 (2026-12-24)\n- 부상·통증 이력: 없음 (2026-12-24)\n- 목표 (근력/근비대/둘 다, 목표 기록, 기한): 6월까지 3대 500 (2026-12-24)\n- 현재 1RM 또는 최근 무거운 세트 (스쿼트 / 벤치 / 데드): barbell_back_squat 140×1@10, barbell_bench_press 90×3@9 (2026-12-24)\n\n## 일정·시간\n\n- 주당 운동 가능 요일: 월수금 (2026-12-24)\n- 세션당 가능 시간 / 평일·주말 차이: 70분 (2026-12-24)\n- 1RM 테스트 선호 요일:\n\n## 장비·종목\n\n- 바벨 최소 증량 (예: 2.5kg, 5kg): 2.5kg (2026-12-24)\n- 사용 가능한 머신·덤벨:\n- 스트랩·벨트 사용 여부:\n- 약점 부위:\n- 선호·기피 운동:\n- 기구별 무게 기록 규칙 (예: 양쪽에 원판을 따로 끼우는 머신은 한쪽 무게):\n\n## 훈련 스타일\n\n- 탑세트를 계획보다 더 하는 편인지:\n- 하지 말아 줬으면 하는 것:\n\n## e1RM 해석\n\n- (기록이 쌓이면) 고반복·저반복 중 어느 쪽에 강한지\n\n## 소통\n\n- 언어·말투:\n- 기록을 보내는 방식:\n",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 예\n\n할 일 1: plan_next\n앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록",
+  "오늘: 2027-01-10 (일)\n먼저 연락: 예\n\n할 일 1: plan_next\n앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록",
+  "계획 저장\n[2026-12-26] 세션\n  1. 스쿼트 탑 120kg × 3+회 × 1세트 @7.5  (최근 탑세트로 계산)  [barbell_back_squat]",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: rest\n쉬는 날. 다음은 12/26(토) 세션",
+  "ERR: barbell_back_squat 140×3: 몇 개 더 할 수 있었는지 물어 rpe를 넣을 것 (한계였으면 10)",
+  "ERR: 저장할 답이 없음",
+  "ERR: increment_kg는 0.5–20",
+  "저장: 하지 말아 줬으면 하는 것, 목표 유형\n온보딩 완료. skills/plan-block/SKILL.md로 첫 블록을 짜고 plan_sessions로 첫 주를 등록할 것 (첫 블록은 탑세트 RPE 상한 −0.5)",
+  "저장: 현재 1RM 또는 최근 무거운 세트\n  barbell_deadlift: 고반복 기록이라 기준으로 쓰지 않음. 첫 주에 1–5회 탑세트로 잡기\n온보딩 완료. skills/plan-block/SKILL.md로 첫 블록을 짜고 plan_sessions로 첫 주를 등록할 것 (첫 블록은 탑세트 RPE 상한 −0.5)",
+  "ERR: 2027-01-01: 미래 날짜",
+  [
+   {
+    "date": "2026-12-01",
+    "session_id": "2026-12-01",
+    "exercise_id": "barbell_deadlift",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 200,
+    "reps": 8,
+    "rpe": 9,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": "온보딩: 본인 보고"
+   },
+   {
+    "date": "2026-12-17",
+    "session_id": "2026-12-17",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 140,
+    "reps": 1,
+    "rpe": 10,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": "온보딩: 본인 보고 (날짜 추정)"
+   },
+   {
+    "date": "2026-12-17",
+    "session_id": "2026-12-17",
+    "exercise_id": "barbell_bench_press",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 90,
+    "reps": 3,
+    "rpe": 9,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": "온보딩: 본인 보고 (날짜 추정)"
+   }
+  ],
+  [
+   {
+    "exercise_id": "barbell_back_squat",
+    "name_ko": "스쿼트",
+    "category": "대회종목",
+    "pattern": "스쿼트",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "대퇴사두;둔근",
+    "secondary_muscles": "내전근;척추기립근",
+    "increment_kg": 2.5,
+    "aliases": "백스쿼트, 바벨 스쿼트, SQ"
+   },
+   {
+    "exercise_id": "barbell_bench_press",
+    "name_ko": "벤치프레스",
+    "category": "대회종목",
+    "pattern": "수평밀기",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "가슴;삼두",
+    "secondary_muscles": "전면삼각",
+    "increment_kg": 2.5,
+    "aliases": "벤치, 벤치 프레스, BP"
+   },
+   {
+    "exercise_id": "barbell_curl",
+    "name_ko": "바벨컬",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "이두",
+    "secondary_muscles": "전완",
+    "increment_kg": 2.5,
+    "aliases": "바벨 컬"
+   },
+   {
+    "exercise_id": "barbell_deadlift",
+    "name_ko": "데드리프트",
+    "category": "대회종목",
+    "pattern": "힌지",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "둔근;햄스트링;척추기립근",
+    "secondary_muscles": "대퇴사두;상부등;전완",
+    "increment_kg": 2.5,
+    "aliases": "데드, 컨벤셔널 데드리프트, DL"
+   },
+   {
+    "exercise_id": "cable_triceps_pushdown",
+    "name_ko": "케이블 푸시 다운",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "케이블",
+    "load_type": "중량",
+    "primary_muscles": "삼두",
+    "secondary_muscles": null,
+    "increment_kg": 5,
+    "aliases": "푸시다운, 푸쉬다운"
+   },
+   {
+    "exercise_id": "chest_supported_row",
+    "name_ko": "체스트 서포티드 로우",
+    "category": "보조",
+    "pattern": "수평당기기",
+    "equipment": "머신",
+    "load_type": "중량",
+    "primary_muscles": "상부등;광배",
+    "secondary_muscles": "후면삼각;이두",
+    "increment_kg": 5,
+    "aliases": "체서로, 체스트서포티드로우"
+   },
+   {
+    "exercise_id": "chest_supported_tbar_row",
+    "name_ko": "체스트 서포티드 티바 로우",
+    "category": "보조",
+    "pattern": "수평당기기",
+    "equipment": "머신",
+    "load_type": "중량",
+    "primary_muscles": "상부등;광배",
+    "secondary_muscles": "이두;후면삼각",
+    "increment_kg": 5,
+    "aliases": "티바 로우, 티비로우, T바 로우"
+   },
+   {
+    "exercise_id": "dumbbell_curl",
+    "name_ko": "덤벨컬",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "덤벨",
+    "load_type": "중량",
+    "primary_muscles": "이두",
+    "secondary_muscles": "전완",
+    "increment_kg": 1,
+    "aliases": "덤벨 컬, 얼터네이트 덤벨컬"
+   },
+   {
+    "exercise_id": "dumbbell_hammer_curl",
+    "name_ko": "해머 컬",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "덤벨",
+    "load_type": "중량",
+    "primary_muscles": "이두",
+    "secondary_muscles": "전완",
+    "increment_kg": 2,
+    "aliases": "해머컬, 덤벨 해머컬"
+   },
+   {
+    "exercise_id": "dumbbell_lateral_raise",
+    "name_ko": "사이드 레터럴 레이즈",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "덤벨",
+    "load_type": "중량",
+    "primary_muscles": "측면삼각",
+    "secondary_muscles": null,
+    "increment_kg": 1,
+    "aliases": "사레레, 레터럴 레이즈, 사이드 레이즈"
+   },
+   {
+    "exercise_id": "incline_dumbbell_press",
+    "name_ko": "인클라인 덤벨 프레스",
+    "category": "보조",
+    "pattern": "수평밀기",
+    "equipment": "덤벨",
+    "load_type": "중량",
+    "primary_muscles": "가슴",
+    "secondary_muscles": "전면삼각;삼두",
+    "increment_kg": 2,
+    "aliases": "인클라인 덤벨, 인클라인 프레스"
+   },
+   {
+    "exercise_id": "leg_curl",
+    "name_ko": "레그컬",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "머신",
+    "load_type": "중량",
+    "primary_muscles": "햄스트링",
+    "secondary_muscles": null,
+    "increment_kg": 5,
+    "aliases": "레그 컬, 라잉 레그컬, 시티드 레그컬"
+   },
+   {
+    "exercise_id": "leg_press",
+    "name_ko": "레그프레스",
+    "category": "보조",
+    "pattern": "스쿼트",
+    "equipment": "머신",
+    "load_type": "중량",
+    "primary_muscles": "대퇴사두;둔근",
+    "secondary_muscles": "내전근",
+    "increment_kg": 5,
+    "aliases": "레그 프레스"
+   },
+   {
+    "exercise_id": "lying_triceps_extension",
+    "name_ko": "라잉 트라이셉스 익스텐션",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "삼두",
+    "secondary_muscles": null,
+    "increment_kg": 2.5,
+    "aliases": "스컬크러셔, 라잉 익스텐션"
+   },
+   {
+    "exercise_id": "machine_high_row",
+    "name_ko": "머신 하이 로우",
+    "category": "보조",
+    "pattern": "수직당기기",
+    "equipment": "머신",
+    "load_type": "중량",
+    "primary_muscles": "광배;상부등",
+    "secondary_muscles": "이두;후면삼각",
+    "increment_kg": 5,
+    "aliases": "하이 로우, 하이로우"
+   },
+   {
+    "exercise_id": "overhead_press",
+    "name_ko": "오버헤드 프레스",
+    "category": "보조",
+    "pattern": "수직밀기",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "전면삼각;삼두",
+    "secondary_muscles": "측면삼각;상부등",
+    "increment_kg": 2.5,
+    "aliases": "OHP, 밀리터리 프레스, 스탠딩 프레스"
+   },
+   {
+    "exercise_id": "overhead_triceps_extension",
+    "name_ko": "오버헤드 트라이셉스 익스텐션",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "기타",
+    "load_type": "중량",
+    "primary_muscles": "삼두",
+    "secondary_muscles": null,
+    "increment_kg": 2,
+    "aliases": "오버헤드 익스텐션"
+   },
+   {
+    "exercise_id": "paused_bench_press",
+    "name_ko": "정지 벤치 프레스",
+    "category": "변형",
+    "pattern": "수평밀기",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "가슴;삼두",
+    "secondary_muscles": "전면삼각",
+    "increment_kg": 2.5,
+    "aliases": "정지 벤치, 포즈 벤치, 퍼즈 벤치, 정지벤치"
+   },
+   {
+    "exercise_id": "pull_up",
+    "name_ko": "풀업",
+    "category": "보조",
+    "pattern": "수직당기기",
+    "equipment": "맨몸",
+    "load_type": "맨몸+추가",
+    "primary_muscles": "광배",
+    "secondary_muscles": "이두;상부등",
+    "increment_kg": 2.5,
+    "aliases": "턱걸이, 웨이티드 풀업"
+   },
+   {
+    "exercise_id": "rear_delt_fly",
+    "name_ko": "리어 델트 플라이",
+    "category": "보조",
+    "pattern": "고립",
+    "equipment": "머신",
+    "load_type": "중량",
+    "primary_muscles": "후면삼각",
+    "secondary_muscles": "상부등",
+    "increment_kg": 5,
+    "aliases": "리어델트, 리버스 펙덱"
+   },
+   {
+    "exercise_id": "romanian_deadlift",
+    "name_ko": "루마니안 데드리프트",
+    "category": "보조",
+    "pattern": "힌지",
+    "equipment": "바벨",
+    "load_type": "중량",
+    "primary_muscles": "햄스트링;둔근",
+    "secondary_muscles": "척추기립근;전완",
+    "increment_kg": 2.5,
+    "aliases": "RDL, 루마니안 데드"
+   },
+   {
+    "exercise_id": "seated_cable_row_wide",
+    "name_ko": "시티드 로우 와이드 그립",
+    "category": "보조",
+    "pattern": "수평당기기",
+    "equipment": "케이블",
+    "load_type": "중량",
+    "primary_muscles": "상부등",
+    "secondary_muscles": "광배;후면삼각;이두",
+    "increment_kg": 5,
+    "aliases": "와이드 시티드 로우, 와이드 케이블 로우"
+   }
+  ],
+  "# 사용자 프로필\n\n> 에이전트가 첫 대화에서 인터뷰로 채우고, 사용자가 알려줄 때마다 날짜와 함께 갱신한다.\n\n## 목표 유형\n\n- goal: powerlifting\n\n## 기본\n\n- 운동 경력: 3년 (2026-12-24)\n- 부상·통증 이력: 없음 (2026-12-24)\n- 목표 (근력/근비대/둘 다, 목표 기록, 기한): 6월까지 3대 500 (2026-12-24)\n- 현재 1RM 또는 최근 무거운 세트 (스쿼트 / 벤치 / 데드): barbell_deadlift 200×8@9 (2026-12-24)\n\n## 일정·시간\n\n- 주당 운동 가능 요일: 월수금 (2026-12-24)\n- 세션당 가능 시간 / 평일·주말 차이: 70분 (2026-12-24)\n- 1RM 테스트 선호 요일:\n\n## 장비·종목\n\n- 바벨 최소 증량 (예: 2.5kg, 5kg): 2.5kg (2026-12-24)\n- 사용 가능한 머신·덤벨:\n- 스트랩·벨트 사용 여부:\n- 약점 부위:\n- 선호·기피 운동:\n- 기구별 무게 기록 규칙 (예: 양쪽에 원판을 따로 끼우는 머신은 한쪽 무게):\n\n## 훈련 스타일\n\n- 탑세트를 계획보다 더 하는 편인지:\n- 하지 말아 줬으면 하는 것: 점프 운동 (2026-12-24)\n\n## e1RM 해석\n\n- (기록이 쌓이면) 고반복·저반복 중 어느 쪽에 강한지\n\n## 소통\n\n- 언어·말투:\n- 기록을 보내는 방식:\n"
+ ],
+ "onboarding_twice": [
+  "저장: 목표, 현재 1RM 또는 최근 무거운 세트\n  barbell_back_squat e1RM 추정 140kg\n아직 물을 것: 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (한 번에 2–3개씩)",
+  "저장: 목표\n아직 물을 것: 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (한 번에 2–3개씩)",
+  [
+   {
+    "date": "2026-12-17",
+    "session_id": "2026-12-17",
+    "exercise_id": "barbell_back_squat",
+    "set_no": 1,
+    "set_type": "top",
+    "weight_kg": 140,
+    "reps": 1,
+    "rpe": 10,
+    "target_weight_kg": null,
+    "target_reps": null,
+    "target_rpe": null,
+    "note": "온보딩: 본인 보고 (날짜 추정)"
+   }
+  ]
+ ],
+ "onboarding_unknown": [
+  "저장: 목표, 운동 경력, 주당 운동 가능 요일, 세션당 가능 시간 / 평일·주말 차이, 부상·통증 이력, 현재 1RM 또는 최근 무거운 세트\n온보딩 완료. skills/plan-block/SKILL.md로 첫 블록을 짜고 plan_sessions로 첫 주를 등록할 것 (첫 블록은 탑세트 RPE 상한 −0.5)",
+  [],
+  "오늘: 2026-12-24 (목)\n먼저 연락: 예\n\n할 일 1: plan_next\n앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록"
+ ],
+ "next_action": [
+  "세션 2026-12-17 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  스쿼트\n     1. top     150x3@8  e1RM 174",
+  "계획 저장\n[2026-12-23] 벤치 볼륨\n  1. 벤치프레스 80kg × 5회 × 1세트 @8  [barbell_bench_press]",
+  "계획 저장\n[2026-12-24] 스쿼트 헤비\n  1. 스쿼트 탑 150kg × 3+회 × 1세트 @8  (최근 탑세트로 계산)  [barbell_back_squat]",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 예\n\n할 일 1: ask_result\n결과를 모르는 세션: 12/23(수) 벤치 볼륨. 했으면 핵심 세트의 무게·횟수·RPE를 물어 log_sets, 못 했으면 adjust_plan(move 또는 skip)\n\n할 일 2: train_today\n오늘 운동하는 날\n[2026-12-24] 스쿼트 헤비\n  1. 스쿼트 탑 150kg × 3+회 × 1세트 @8  (최근 탑세트로 계산)  [barbell_back_squat]\n\n주의\n- 마지막 운동이 7일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것",
+  "오늘: 2026-12-27 (일)\n먼저 연락: 예\n\n할 일 1: ask_result\n결과를 모르는 세션: 12/23(수) 벤치 볼륨, 12/24(목) 스쿼트 헤비. 했으면 핵심 세트의 무게·횟수·RPE를 물어 log_sets, 못 했으면 adjust_plan(move 또는 skip)\n\n할 일 2: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록\n\n주의\n- 마지막 운동이 10일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것",
+  "오늘: 2027-01-05 (화)\n먼저 연락: 예\n\n할 일 1: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록\n\n할 일 2: tidy_up\n일주일 넘게 결과를 모르는 세션 2개 (2026-12-23~). 한꺼번에 건너뜀 처리할지 물을 것\n\n주의\n- 마지막 운동이 19일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것"
+ ],
+ "rest_and_finished": [
+  "세션 2026-12-17 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  스쿼트\n     1. top     150x3@8  e1RM 174",
+  "계획 저장\n[2026-12-26] 벤치\n  1. 벤치프레스 80kg × 5회 × 1세트 @8  [barbell_bench_press]",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: rest\n쉬는 날. 다음은 12/26(토) 벤치\n\n주의\n- 마지막 운동이 7일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것",
+  "세션 2026-12-24 새로 만듦\nleg_curl: 세트 1–1 추가 (1개)\n[2026-12-24]  — done \n  레그컬\n     1. work    40x12@8",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: rest\n오늘 운동 끝. 다음은 12/26(토) 벤치"
+ ],
+ "old_unreported": [
+  "세션 2026-12-17 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  스쿼트\n     1. top     150x3@8  e1RM 174",
+  "계획 저장\n[2026-12-19] a\n  1. 벤치프레스 80kg × 5회 × 1세트 @8  [barbell_bench_press]",
+  "계획 저장\n[2026-12-26] b\n  1. 벤치프레스 80kg × 5회 × 1세트 @8  [barbell_bench_press]",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: ask_result\n결과를 모르는 세션: 12/19(토) a. 했으면 핵심 세트의 무게·횟수·RPE를 물어 log_sets, 못 했으면 adjust_plan(move 또는 skip)\n\n할 일 2: rest\n쉬는 날. 다음은 12/26(토) b\n\n주의\n- 마지막 운동이 7일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것",
+  "오늘: 2026-12-30 (수)\n먼저 연락: 예\n\n할 일 1: ask_result\n결과를 모르는 세션: 12/26(토) b. 했으면 핵심 세트의 무게·횟수·RPE를 물어 log_sets, 못 했으면 adjust_plan(move 또는 skip)\n\n할 일 2: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록\n\n할 일 3: tidy_up\n일주일 넘게 결과를 모르는 세션 1개 (2026-12-19~). 한꺼번에 건너뜀 처리할지 물을 것\n\n주의\n- 마지막 운동이 13일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것"
+ ],
+ "in_progress": [
+  "세션 2026-12-17 새로 만듦\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-17]  — done \n  스쿼트\n     1. top     150x3@8  e1RM 174",
+  "계획 저장\n[2026-12-24] 세션\n  1. 스쿼트 탑 140kg × 5회 × 1세트 @8  (최근 탑세트로 계산)  [barbell_back_squat]\n  2. 벤치프레스 80kg × 5회 × 1세트 @8  [barbell_bench_press]",
+  "세션 2026-12-24 → done\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-24] 세션 — done \n  스쿼트\n     1. top     140x5\n남은 종목: 벤치프레스",
+  "오늘: 2026-12-24 (목)\n먼저 연락: 아니오\n\n할 일 1: ask_rpe\n오늘 핵심 세트 1개에 RPE가 없음. 물어서 edit_set으로 채울 것\n\n할 일 2: continue\n오늘 세션 진행 중. 아직 기록 없는 종목: 벤치프레스\n\n할 일 3: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록",
+  "오늘: 2027-01-02 (토)\n먼저 연락: 예\n\n할 일 1: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록\n\n주의\n- 마지막 운동이 9일 전. 첫 세션은 탑세트 RPE를 0.5–1 낮출 것"
+ ],
+ "no_items": [
+  null,
+  "오늘: 2026-12-24 (목)\n먼저 연락: 예\n\n할 일 1: onboarding\n처음 온 사용자. 짧게 인사하고 skills/onboarding/SKILL.md 3단계부터. 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음'), 3대 최근 무거운 세트 (모르면 '모름'). 답은 save_onboarding으로 저장"
+ ],
+ "documents": [
+  "profile.md\nstatus.md",
+  "# 현재 상태\n\n> 매 기록·계획 후 갱신. 새 세션의 에이전트는 이 파일부터 읽는다.\n\n**마지막 갱신**:\n**현재 블록**: (없음 — 온보딩 후 `blocks/`에 첫 블록 작성)\n**현재 e1RM**: `python3 scripts/wl.py e1rm`\n\n## 다음 세션\n\n-\n\n## 결과 미보고 (물어볼 것)\n\n-\n\n## 미해결 질문\n\n-\n\n## 메모\n\n-\n",
+  "ERR: 문서 없음: nope.md",
+  "ERR: 문서 경로가 올바르지 않음: '../x.md' (예: profile.md, status.md, blocks/block-c.md)",
+  "status.md 수정됨",
+  "ERR: status.md에서 find 문구가 4번 나옴. 정확히 한 번 나오는 문구로 다시 (get_doc으로 확인)",
+  "ERR: 부분 수정은 find와 replace만, 전체 저장은 content만 넣을 것",
+  "ERR: content 또는 find·replace가 필요",
+  "ERR: profile.md가 588자에서 9자로 줄어 내용이 사라질 수 있음. 일부만 고치려면 find·replace, 의도한 정리면 allow_shrink=true",
+  "profile.md 저장됨 (9자)",
+  "blocks/block-c.md 저장됨 (13자)",
+  "status.md 수정됨",
+  "===== profile.md =====\n- 스쿼트 150\n\n===== status.md =====\n# 현재 상태\n\n> 매 기록·계획 후 갱신. 새 세션의 에이전트는 이 파일부터 읽는다.\n\n**마지막 갱신**:\n**현재 블록**: blocks/block-c.md (없음 — 온보딩 후 `blocks/`에 첫 블록 작성)\n**현재 e1RM**: `python3 scripts/wl.py e1rm`\n\n## 다음 세션\n\n-\n\n## 결과 미보고 (물어볼 것)\n\n-\n\n## 미해결 질문\n\n-\n\n## 메모\n\n-\n\n\n===== blocks/block-c.md =====\n# 블록 C\n- 1주차\n",
+  "blocks/block-c.md\nprofile.md\nstatus.md"
+ ],
+ "fatigue_signals": [
+  "세션 2026-11-20 새로 만듦\nbarbell_back_squat: 세트 1–4 추가 (4개)\n[2026-11-20]  — done \n  스쿼트\n     1. top     180x3@8  e1RM 209\n     2. backoff 160x5@7  e1RM 204\n     3. backoff 160x5@7  e1RM 204\n     4. backoff 160x5@7  e1RM 204",
+  "세션 2026-11-27 새로 만듦\nbarbell_back_squat: 세트 1–4 추가 (4개)\n[2026-11-27]  — done \n  스쿼트\n     1. top     180x3@8.5  e1RM 205\n     2. backoff 160x4@7.5  e1RM 194\n     3. backoff 160x4@7.5  e1RM 194\n     4. backoff 160x4@7.5  e1RM 194\n처방과 다름: 160×4@7.5: RPE 상한 @7 초과 / 160×4@7.5: 목표 5회 미달",
+  "세션 2026-12-04 새로 만듦\nbarbell_back_squat: 세트 1–4 추가 (4개)\n[2026-12-04]  — done \n  스쿼트\n     1. top     180x3@9.5  e1RM 198\n     2. backoff 160x4@8  e1RM 191\n     3. backoff 160x4@8  e1RM 191\n     4. backoff 160x4@8  e1RM 191\n처방과 다름: 160×4@8: RPE 상한 @7 초과 / 160×4@8: 목표 5회 미달",
+  "세션 2026-11-21 새로 만듦\nbarbell_deadlift: 세트 1–1 추가 (1개)\n[2026-11-21]  — done \n  데드리프트\n     1. top     220x2@8  e1RM 247",
+  "세션 2026-11-28 새로 만듦\nbarbell_deadlift: 세트 1–1 추가 (1개)\n[2026-11-28]  — done \n  데드리프트\n     1. top     215x2@8.5  e1RM 237",
+  "세션 2026-12-05 새로 만듦\nbarbell_deadlift: 세트 1–1 추가 (1개)\n[2026-12-05]  — done \n  데드리프트\n     1. top     205x2@9  e1RM 222  — 허리 뻐근함",
+  "세션 2026-11-22 새로 만듦\nbarbell_bench_press: 세트 1–2 추가 (2개)\n[2026-11-22]  — done \n  벤치프레스\n     1. top     110x3@8  e1RM 127\n     2. work    100x8@9  e1RM 131\n처방과 다름: 110×3@8: 처방 105kg보다 무거움",
+  "세션 2026-11-29 새로 만듦\nbarbell_bench_press: 세트 1–1 추가 (1개)\n[2026-11-29]  — done \n  벤치프레스\n     1. top     112.5x3@8.5  e1RM 128\n처방과 다름: 112.5×3@8.5: 처방 110kg보다 무거움 / 112.5×3@8.5: RPE 상한 @8 초과",
+  "세션 2026-12-06 새로 만듦\nbarbell_bench_press: 세트 1–1 추가 (1개)\n[2026-12-06]  — done \n  벤치프레스\n     1. top     115x2@9  e1RM 125\n처방과 다름: 115×2@9: 처방 112.5kg보다 무거움 / 115×2@9: RPE 상한 @8 초과 / 115×2@9: 목표 3회 미달",
+  "세션 2026-12-06에 추가\nbarbell_back_squat: 세트 1–1 추가 (1개)\n[2026-12-06]  — done \n  스쿼트\n     1. work    140x5@7  e1RM 178\n  벤치프레스\n     1. top     115x2@9  e1RM 125",
+  "세션 2026-12-06 수정: {'notes': '어깨 통증 약간'}",
+  "피로 신호: 있음\n  - barbell_back_squat: 같은 180×3의 RPE가 2번 연속 상승 2026-11-20 @8 → 2026-11-27 @8.5 → 2026-12-04 @9.5\n  - barbell_back_squat: 탑세트 e1RM 2번 연속 하락 209 → 205 → 198\n  - barbell_back_squat: 최근 두 번 백오프 횟수 미달 (2026-11-27, 2026-12-04)\n  - barbell_deadlift: 탑세트 e1RM 2번 연속 하락 247 → 237 → 222\n통증·불편 메모 (사용자에게 확인):\n  - 2026-12-06: 어깨 통증 약간\n  - 2026-12-05 barbell_deadlift: 허리 뻐근함",
+  "== barbell_back_squat ==\n  2026-11-20  180x3@8        e1RM  208.6\n  2026-11-27  180x3@8.5      e1RM  205.0\n  2026-12-04  180x3@9.5      e1RM  198.5\n  2026-12-06  140x5@7        e1RM  178.1\n  현재 추정(탑세트 기준, 처방에 쓰는 값): 201.8  | 위 표의 최고 208.6\n  (위 표는 모든 세트를 섞은 참고값. 처방은 `wl.py prescribe --lift`)\n\n== barbell_bench_press ==\n  2026-11-22  100x8@9        e1RM  131.2\n  2026-11-29  112.5x3@8.5    e1RM  128.1\n  2026-12-06  115x2@9        e1RM  124.7\n  현재 추정(탑세트 기준, 처방에 쓰는 값): 126.0  | 위 표의 최고 131.2\n  (위 표는 모든 세트를 섞은 참고값. 처방은 `wl.py prescribe --lift`)\n\n== barbell_deadlift ==\n  2026-11-21  220x2@8        e1RM  246.6\n  2026-11-28  215x2@8.5      e1RM  237.0\n  2026-12-05  205x2@9        e1RM  222.3\n  현재 추정(탑세트 기준, 처방에 쓰는 값): 230.1  | 위 표의 최고 246.6\n  (위 표는 모든 세트를 섞은 참고값. 처방은 `wl.py prescribe --lift`)\n\n합계 ≈ 558 kg (탑세트 기준 추정의 합)",
+  "처방 barbell_back_squat: 175 kg × 3 @8   (계산 174.1 kg)\n  이 무게의 예상 RPE 8.1 (차트 8.1 + 개인 보정 +0.0)\nbarbell_back_squat: e1RM 추정 201.8\n  근거 2026-12-04 180x3@9.5 → 198.5\n  근거 2026-11-27 180x3@8.5 → 205.0\n  근거 2026-11-20 180x3@8 → 208.6\n  제외 2026-12-06 140x5@7 (같은 날 barbell_bench_press 탑세트 뒤)",
+  "처방 barbell_bench_press: 120 kg × 1 @9   (계산 119.6 kg)\n  이 무게의 예상 RPE 9.1 (차트 8.9 + 개인 보정 +0.2)\nbarbell_bench_press: e1RM 추정 126.0\n  근거 2026-12-06 115x2@9 → 124.7\n  근거 2026-11-29 112.5x3@8.5 → 128.1\n  근거 2026-11-22 110x3@8 → 127.5\n  제외 2026-11-22 100x8@9 (8회: 고반복은 e1RM을 높게 추정)\n  보정 근거: 2026-11-29 112.5x3@8.5: 예상 RPE 8.7 → 실제 8.5 (-0.2); 2026-12-06 115x2@9: 예상 RPE 8.2 → 실제 9 (+0.8)",
+  "처방 barbell_deadlift: 180 kg × 5 @7   (계산 180.9 kg)\n  이 무게의 예상 RPE 6.8 (차트 6.8 + 개인 보정 +0.0)\nbarbell_deadlift: e1RM 추정 230.1\n  근거 2026-12-05 205x2@9 → 222.3\n  근거 2026-11-28 215x2@8.5 → 237.0\n  근거 2026-11-21 220x2@8 → 246.6",
+  "계획 이행 (2026-11-12 ~ 2026-12-10)\n  세션: 완료 9 / 건너뜀 0 / 미보고 0\n  3대 탑세트: 9개 중 처방 이탈 3개 (무게 초과 또는 RPE 상한 초과)\n  RPE 없는 세트 0개, '계획대로'로만 보고된 세트 0개 (RPE·횟수가 추정값)\n- 처방보다 무겁게: 3\n    2026-11-22 barbell_bench_press 110x3@8 (처방 105kg)\n    2026-11-29 barbell_bench_press 112.5x3@8.5 (처방 110kg)\n    2026-12-06 barbell_bench_press 115x2@9 (처방 112.5kg)\n- RPE 상한 초과: 8\n    2026-11-27 barbell_back_squat 160x4@7.5 (상한 @7)\n    2026-11-29 barbell_bench_press 112.5x3@8.5 (상한 @8)\n    2026-12-04 barbell_back_squat 160x4@8 (상한 @7)\n    2026-12-04 barbell_back_squat 160x4@8 (상한 @7)\n    2026-12-04 barbell_back_squat 160x4@8 (상한 @7)\n    2026-12-06 barbell_bench_press 115x2@9 (상한 @8)\n- 목표 횟수 미달: 7\n    2026-11-27 barbell_back_squat 160x4@7.5 (목표 5회)\n    2026-11-27 barbell_back_squat 160x4@7.5 (목표 5회)\n    2026-12-04 barbell_back_squat 160x4@8 (목표 5회)\n    2026-12-04 barbell_back_squat 160x4@8 (목표 5회)\n    2026-12-04 barbell_back_squat 160x4@8 (목표 5회)\n    2026-12-06 barbell_bench_press 115x2@9 (목표 3회)",
+  "오늘: 2026-12-10 (목)\n먼저 연락: 예\n\n할 일 1: plan_next\n먼저 물을 것: 목표와 기한, 운동 가능한 요일, 세션당 시간, 운동 경력, 부상·통증 이력(없으면 '없음') (save_onboarding으로 저장). 앞으로 잡힌 세션이 없음. 블록이 끝났으면 skills/plan-block, 진행 중이면 블록 문서대로 다음 주를 plan_sessions로 등록\n\n주의\n- 피로 신호 있음. fatigue_check로 확인하고 필요하면 adjust_plan(deload)",
+  "== 2026-11-16 ~ 2026-11-22  (작업 세트 7개) ==\n  둔근         5.0  #####\n  대퇴사두       4.5  ####\n  척추기립근      3.0  ###\n  내전근        2.0  ##\n  가슴         2.0  ##\n  삼두         2.0  ##\n  햄스트링       1.0  #\n  전면삼각       1.0  #\n  상부등        0.5  \n  전완         0.5  \n\n== 2026-11-23 ~ 2026-11-29  (작업 세트 6개) ==\n  둔근         5.0  #####\n  대퇴사두       4.5  ####\n  척추기립근      3.0  ###\n  내전근        2.0  ##\n  햄스트링       1.0  #\n  가슴         1.0  #\n  삼두         1.0  #\n  상부등        0.5  \n  전완         0.5  \n  전면삼각       0.5  \n\n== 2026-11-30 ~ 2026-12-06  (작업 세트 7개) ==\n  둔근         6.0  ######\n  대퇴사두       5.5  ######\n  척추기립근      3.5  ####\n  내전근        2.5  ##\n  햄스트링       1.0  #\n  가슴         1.0  #\n  삼두         1.0  #\n  상부등        0.5  \n  전완         0.5  \n  전면삼각       0.5",
+  "[2026-12-06]  — done \n  (어깨 통증 약간)\n  스쿼트\n     1. work    140x5@7  e1RM 178\n  벤치프레스\n     1. top     115x2@9  e1RM 125"
+ ]
+}
