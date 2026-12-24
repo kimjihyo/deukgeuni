@@ -30,15 +30,27 @@ cd mcp_node && npm install && npm test
 
 ## Cloudflare Workers
 
-```bash
-npx wrangler secret put WL_MONGO_URI    # Atlas 연결 문자열. 파일에 적지 않는다
-# wrangler.toml의 PUBLIC_URL을 Worker 주소로 바꾼 뒤
-npx wrangler deploy
-```
+처음 한 번 (계정 만들기, 결제, Atlas 설정은 사람이 한다):
+
+1. **Cloudflare 계정**을 만든다. 처음에는 무료 플랜으로 충분하다
+2. **MongoDB Atlas**: 클러스터의 Network Access에 `0.0.0.0/0`을 추가한다 (Workers는 고정 IP가 없다). 대신 Database Access에서 이 서버 전용 사용자를 만들고, 긴 비밀번호와 `deukgeuni` DB 하나에만 읽기·쓰기 권한을 준다. Connect → Drivers에서 연결 문자열을 복사한다
+3. 이 폴더에서:
+   ```bash
+   npm install
+   npx wrangler login                     # 브라우저에서 Cloudflare 로그인
+   npx wrangler secret put WL_MONGO_URI   # 2의 연결 문자열 붙여 넣기 (파일에 적지 않는다)
+   npx wrangler deploy                    # 끝에 https://deukgeuni-mcp.<계정>.workers.dev 주소가 나온다
+   ```
+4. 확인: `https://<주소>/healthz`가 `ok`, `https://<주소>/.well-known/oauth-authorization-server`가 JSON
+5. **Claude 앱**: 커넥터 설정에서 커스텀 커넥터 추가 → `https://<주소>/mcp` → 연결 화면에서 기존 기록이면 연결 코드(텔레그램 봇 `/link` 또는 `python -m mcp_server issue-code --telegram-id <ID>`), 처음이면 새로 시작하기
+
+알아 둘 것:
+- `PUBLIC_URL`은 따로 정하지 않으면 workers.dev 주소를 쓴다. 내 도메인을 붙이면 `wrangler.toml`의 `PUBLIC_URL`을 그 주소로 바꾸고 다시 배포한다. 주소를 바꾸면 앱에서 커넥터를 다시 연결해야 한다
 - 요청마다 MongoDB에 새로 연결한다 (Workers는 요청 사이에 연결을 다시 쓸 수 없다). `placement = smart`로 Worker를 DB 가까이에서 돌린다
-- Workers는 고정 IP가 없어서 Atlas Network Access를 전체 IP에 열어야 한다. DB 사용자 비밀번호를 길게, 권한은 이 DB 하나로
-- 무료 플랜은 요청당 CPU 10ms 제한이 있어 DB 연결·인증까지 넣으면 넘을 수 있다. 넘으면 유료 플랜
+- 무료 플랜은 요청당 CPU 10ms 제한이 있어 DB 연결·인증까지 넣으면 넘을 수 있다. 대시보드의 Workers 로그에 CPU 한도 초과가 보이면 유료 플랜(Workers Paid)으로 올린다
+- 로그: `npx wrangler tail`
 - 사용자 잠금은 MongoDB 임대(`locks`)로만 건다 (봇과 같은 방식)
+- 같은 DB를 쓰는 Python MCP 서버(EC2)를 함께 띄워도 되지만, 앱에는 한 주소만 연결한다
 
 ## Node (EC2, Cloud Run, Fly.io, 로컬)
 

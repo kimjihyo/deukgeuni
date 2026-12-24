@@ -3,8 +3,9 @@ import type { Config } from "./server.js";
 
 export type Env = Record<string, string | undefined>;
 
-export function configFrom(e: Env): Config & { mongoUri: string; mongoDb: string } {
-  const pub = (e.PUBLIC_URL || "").replace(/\/+$/, "");
+/** fallbackUrl: on Workers, the address the request came to, used when PUBLIC_URL is not set. */
+export function configFrom(e: Env, fallbackUrl?: string): Config & { mongoUri: string; mongoDb: string } {
+  const pub = (e.PUBLIC_URL || fallbackUrl || "").replace(/\/+$/, "");
   if (!pub.startsWith("https://") && !pub.startsWith("http://127.0.0.1") && !pub.startsWith("http://localhost"))
     throw new Error("PUBLIC_URL 필요 (https://…)");
   if (!e.WL_MONGO_URI) throw new Error("WL_MONGO_URI 필요");

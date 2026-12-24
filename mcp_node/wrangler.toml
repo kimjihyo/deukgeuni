@@ -1,4 +1,5 @@
-# Cloudflare Workers config for the 득근이 MCP server.
+# Cloudflare Workers config for the 득근이 MCP server (steps: README.md "Cloudflare Workers").
+#   npx wrangler login
 #   npx wrangler secret put WL_MONGO_URI      # MongoDB Atlas connection string (never in this file)
 #   npx wrangler deploy
 name = "deukgeuni-mcp"
@@ -15,7 +16,7 @@ mode = "smart"
 command = "npm run gen"
 
 [vars]
-PUBLIC_URL = "https://deukgeuni-mcp.example.workers.dev"   # set to the Worker's real address before deploying
+# PUBLIC_URL = "https://mcp.example.com"   # only for a custom domain; otherwise the workers.dev address is used
 WL_MONGO_DB = "deukgeuni"
 TIMEZONE = "Asia/Seoul"
 SIGNUP_MODE = "open"
