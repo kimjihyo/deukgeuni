@@ -19,6 +19,7 @@ See docs/storage.md.
 """
 from __future__ import annotations
 
+import contextlib
 import os
 import tempfile
 from abc import ABC, abstractmethod
@@ -67,6 +68,10 @@ class Backend(ABC):
     def list_docs(self) -> list[str]:
         d = self._doc_dir()
         return [str(p.relative_to(d)) for p in d.rglob("*.md") if not any(part.startswith(".") for part in p.relative_to(d).parts)]
+
+    def lock(self):
+        """Context manager held during a read-modify-write (Store.exclusive). Single-user backends need none."""
+        return contextlib.nullcontext()
 
     def close(self) -> None:
         pass

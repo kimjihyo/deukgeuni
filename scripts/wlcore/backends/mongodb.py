@@ -9,16 +9,27 @@ options (config.toml [backend] or Store(config=...)):
     uri      = env WL_MONGO_URI      # never put the URI/password in a file in git
     database = "deukgeuni"           # default
 
-Collections: exercises, sessions, sets, docs (user Markdown), plus whatever the
+Collections: exercises, sessions, sets, plan_items, pains, docs (user Markdown), locks, plus whatever the
 bot adds (e.g. conversations). Writes for one table run in a transaction when
 the server supports it (Atlas does); otherwise delete+insert.
 """
 from __future__ import annotations
 
+import contextlib
 import os
+import secrets
+import threading
+import time
 
 from ..model import TABLES, Table
 from .base import Backend
+
+
+LEASE_SECONDS = 30        # a crashed process frees the user after this long
+LOCK_WAIT_SECONDS = 20
+
+_threads: dict[tuple, threading.RLock] = {}
+_threads_guard = threading.Lock()
 
 
 class MongoBackend(Backend):
@@ -68,6 +79,32 @@ class MongoBackend(Backend):
             if type(e).__name__ not in ("NotImplementedError", "OperationFailure", "ConfigurationError", "InvalidOperation"):
                 raise
             write()
+
+    # ---- one writer per user, across threads and processes (bot and MCP server share the data) ----
+    @contextlib.contextmanager
+    def lock(self):
+        with _threads_guard:
+            local = _threads.setdefault((self.db.name, self.user), threading.RLock())
+        with local:
+            token = self._acquire_lease()
+            try:
+                yield
+            finally:
+                self.db["locks"].delete_one({"_id": self.user, "token": token})
+
+    def _acquire_lease(self) -> str:
+        from pymongo.errors import DuplicateKeyError
+        token, deadline = secrets.token_hex(8), time.time() + LOCK_WAIT_SECONDS
+        while True:
+            now = time.time()
+            try:  # matches only an expired lease; a live one makes the upsert collide on _id
+                self.db["locks"].update_one({"_id": self.user, "expires": {"$lt": now}},
+                                            {"$set": {"token": token, "expires": now + LEASE_SECONDS}}, upsert=True)
+                return token
+            except DuplicateKeyError:
+                if now > deadline:
+                    raise ValueError("다른 요청이 저장 중이에요. 잠시 뒤 다시 시도하세요") from None
+                time.sleep(0.05)
 
     # ---- documents ----
     def load_doc(self, path: str) -> str | None:

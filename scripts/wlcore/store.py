@@ -1,6 +1,7 @@
 """Store: the only way the CLI (and bots) touch data. Backend-agnostic."""
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import tomllib
@@ -128,6 +129,26 @@ class Store:
         if n:
             self._commit(table, keep)
         return n
+
+    def write(self, tables: dict[str, list[dict]]) -> None:
+        """Replace several tables at once. Everything is validated together first, so a bad row
+        never leaves a half-applied change (e.g. a session marked done without its sets)."""
+        clean = {name: sort_rows(TABLES[name], [coerce(TABLES[name], r) for r in rows]) for name, rows in tables.items()}
+        errs = validate({**self.all(), **clean})
+        if errs:
+            raise ValueError("저장 안 함 — 검사 실패:\n  " + "\n  ".join(errs))
+        for name, rows in clean.items():
+            self.backend.save(TABLES[name], rows)
+            self._cache[name] = rows
+
+    @contextlib.contextmanager
+    def exclusive(self):
+        """Read-modify-write as one step. Writes replace whole tables, so two overlapping calls for the
+        same user (an assistant calling log_sets in parallel, the bot and MCP at once) would drop rows.
+        Holds the backend's per-user lock and re-reads what other processes may have written."""
+        with self.backend.lock():
+            self._cache.clear()
+            yield self
 
     def replace_all(self, data: dict[str, list[dict]]) -> None:
         """Import: replace every table at once (validated together)."""

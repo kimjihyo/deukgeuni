@@ -157,6 +157,16 @@ def calibration(sets: list[dict], lift: str, as_of: str | None = None) -> tuple[
     return max(-0.75, min(1.5, bias)), notes
 
 
+def prescribed_weight(sets: list[dict], lift: str, reps: int, rpe: float, step: float = 5,
+                      as_of: str | None = None) -> float | None:
+    """The number prescribe() reports, or None when there is no qualifying top set yet."""
+    est = estimate(sets, lift, as_of)
+    if est.value is None:
+        return None
+    eff_rpe = max(6.0, min(10.0, rpe - calibration(sets, lift, as_of)[0]))
+    return round(est.value * _pct_cont(reps + (10 - eff_rpe)) / 100 / step) * step
+
+
 def prescribe(sets: list[dict], lift: str, reps: int, rpe: float, step: float = 5, as_of: str | None = None) -> str:
     est = estimate(sets, lift, as_of)
     if est.value is None:
@@ -164,7 +174,7 @@ def prescribe(sets: list[dict], lift: str, reps: int, rpe: float, step: float = 
     bias, notes = calibration(sets, lift, as_of)
     eff_rpe = max(6.0, min(10.0, rpe - bias))
     raw = est.value * _pct_cont(reps + (10 - eff_rpe)) / 100
-    w = round(raw / step) * step
+    w = prescribed_weight(sets, lift, reps, rpe, step, as_of)
     lines = [f"처방 {lift}: {w:g} kg × {reps} @{rpe:g}   (계산 {raw:.1f} kg)",
              f"  이 무게의 예상 RPE {predicted_rpe(w, reps, est.value) + bias:.1f}"
              f" (차트 {predicted_rpe(w, reps, est.value):.1f} + 개인 보정 {bias:+.1f})",

@@ -6,6 +6,7 @@ knows how data is stored. See docs/data-format.md for meanings.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 STR, INT, NUM = "str", "int", "num"
@@ -93,7 +94,44 @@ SETS = Table(
     order=("session_id", "exercise_id", "set_no"),
 )
 
-TABLES = {t.name: t for t in (EXERCISES, SESSIONS, SETS)}
+# What a planned session should contain. Main lifts may leave weight_kg empty: it is then computed
+# from the current estimate when the plan is read (see plan.py), so it follows the latest results.
+PLAN_ITEMS = Table(
+    "plan_items",
+    (
+        Field("session_id", STR, True),
+        Field("item_no", INT, True),
+        Field("exercise_id", STR, True),
+        Field("set_type", STR, True, SET_TYPES),
+        Field("sets", INT, True),
+        Field("reps", STR, True),
+        Field("rpe", NUM),
+        Field("weight_kg", NUM),
+        Field("note", STR),
+    ),
+    key=("session_id", "item_no"),
+    order=("session_id", "item_no"),
+)
+
+PAINS = Table(
+    "pains",
+    (
+        Field("pain_id", STR, True),
+        Field("date", STR, True),
+        Field("area", STR, True),
+        Field("severity", INT),
+        Field("status", STR, True, ("active", "resolved")),
+        Field("exercises", STR),
+        Field("resolved_date", STR),
+        Field("note", STR),
+    ),
+    key=("pain_id",),
+    order=("date", "pain_id"),
+)
+
+REPS_SPEC = re.compile(r"^\d+(?:\+|-\d+)?$")
+
+TABLES = {t.name: t for t in (EXERCISES, SESSIONS, SETS, PLAN_ITEMS, PAINS)}
 
 
 def coerce(table: Table, row: dict) -> dict:
@@ -167,4 +205,20 @@ def validate(data: dict[str, list[dict]]) -> list[str]:
             errs.append(f"{tag}: RPE {rpe} 범위(5–10)/0.5 단위 아님")
         if r.get("reps") == 0 and rpe is not None:
             errs.append(f"{tag}: 실패 세트(reps 0)는 RPE를 비워야 함")
+    for r in data.get("plan_items", []):
+        tag = f"plan_items{list(key_of(PLAN_ITEMS, r))}"
+        if r["session_id"] not in sess:
+            errs.append(f"{tag}: 없는 session_id")
+        if r["exercise_id"] not in ex:
+            errs.append(f"{tag}: 없는 exercise_id")
+        if r["sets"] is not None and not 1 <= r["sets"] <= 20:
+            errs.append(f"{tag}: 세트 수 {r['sets']} 범위(1–20) 아님")
+        if r["reps"] is not None and not REPS_SPEC.match(r["reps"]):
+            errs.append(f"{tag}: 횟수 '{r['reps']}' 형식 아님 (5, 3+, 8-12)")
+        rpe = r["rpe"]
+        if rpe is not None and (not 5 <= rpe <= 10 or (rpe * 2) % 1):
+            errs.append(f"{tag}: RPE {rpe} 범위(5–10)/0.5 단위 아님")
+    for r in data.get("pains", []):
+        if r["severity"] is not None and not 1 <= r["severity"] <= 10:
+            errs.append(f"pains{list(key_of(PAINS, r))}: 심한 정도 {r['severity']} 범위(1–10) 아님")
     return errs

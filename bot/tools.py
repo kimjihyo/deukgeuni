@@ -37,17 +37,22 @@ TOOLS = [
 
 def run_tool(store, name: str, inp: dict) -> str:
     try:
-        if name == "wl":
-            return service.run_wl(store, inp.get("args", ""))
-        if name == "read_knowledge":
-            return service.read_knowledge(inp.get("path") or "")
-        if name == "user_doc_get":
-            return service.get_doc(store, inp.get("path") or "")
-        if name == "user_doc_put":
-            return service.put_doc(store, inp["path"], inp["content"])
-        return f"알 수 없는 도구: {name}"
+        with store.exclusive():  # the MCP server may write the same user's data in between
+            return _run_tool(store, name, inp)
     except service.ServiceError as e:
         msg = str(e)
         return msg if msg.startswith("[실패") else f"[실패] {msg}"
     except (ValueError, KeyError) as e:
         return f"[실패] {e}"
+
+
+def _run_tool(store, name: str, inp: dict) -> str:
+    if name == "wl":
+        return service.run_wl(store, inp.get("args", ""))
+    if name == "read_knowledge":
+        return service.read_knowledge(inp.get("path") or "")
+    if name == "user_doc_get":
+        return service.get_doc(store, inp.get("path") or "")
+    if name == "user_doc_put":
+        return service.put_doc(store, inp["path"], inp["content"])
+    return f"알 수 없는 도구: {name}"

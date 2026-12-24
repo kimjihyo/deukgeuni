@@ -11,6 +11,8 @@
 | `exercises` | 운동 1종 | `exercise_id` | 운동 사전. 이름·별칭·근육·증량 단위 |
 | `sessions` | 운동 1회 | `session_id` | 날짜, 블록, 상태 |
 | `sets` | 세트 1개 | `session_id` + `exercise_id` + `set_no` | 핵심 데이터. 무게·횟수·RPE |
+| `plan_items` | 계획된 종목 1개 | `session_id` + `item_no` | `planned` 세션에서 할 것 (없어도 됨) |
+| `pains` | 통증 1건 | `pain_id` | 진행 중이면 그 종목의 증량을 막음 (없어도 됨) |
 
 타입: 문자열 / 정수(`set_no`, `reps`) / 숫자(무게, RPE, `increment_kg`). 값이 없으면 비움(null).
 
@@ -49,6 +51,20 @@
 - `target_*`: 계획값. `target_reps`는 텍스트 (`5`, `8-12`, 최소 횟수는 `3+`)
 - 값을 모르면 비우고 note에 적는다 (추측해서 채우지 않음)
 - 정렬: `session_id`, `exercise_id`, `set_no`
+
+## plan_items
+
+`session_id,item_no,exercise_id,set_type,sets,reps,rpe,weight_kg,note`
+
+- `reps`: 텍스트 (`5`, `3+`, `8-12`), `rpe`: 목표이자 상한
+- `weight_kg`: 3대는 비워 두면 읽을 때 최신 탑세트로 계산한다. 기록할 때 그 값이 `target_*`에 남는다
+
+## pains
+
+`pain_id,date,area,severity,status,exercises,resolved_date,note`
+
+- `severity`: 1–10, `status`: `active` / `resolved`, `exercises`: 관련 `exercise_id`를 `;`로 구분
+- 건강 정보라 사용자가 저장에 동의했을 때만 적는다
 
 ## 검사
 

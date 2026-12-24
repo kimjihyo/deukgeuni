@@ -5,18 +5,20 @@ Writes go through Store, so they are validated before saving. Standard library o
 """
 from __future__ import annotations
 
-import contextlib
+import contextvars
 import io
 import re
 import shlex
+import sys
 from pathlib import Path
 
-from .model import SETS
+from . import coach
+from .model import SETS, coerce
 from .store import ROOT, Store
 
 KNOWLEDGE_ROOTS = ("AGENTS.md", "docs/", "skills/")
 BLOCKED_WL = {"import", "export", "backends"}  # storage admin / server files: never for a model
-SPEC = re.compile(r"^(?P<w>-?\d+(?:\.\d+)?)?x(?P<r>\d+)(?:@(?P<rpe>\d+(?:\.\d+)?))?$")
+TARGET = re.compile(r"^(?P<w>-?\d+(?:\.\d+)?)?x(?P<r>\d+(?:\+|-\d+)?)(?:@(?P<rpe>\d+(?:\.\d+)?))?$")
 
 
 class ServiceError(ValueError):
@@ -24,6 +26,45 @@ class ServiceError(ValueError):
 
 
 # ---------------------------------------------------------------- generic CLI bridge
+_capture: contextvars.ContextVar = contextvars.ContextVar("wl_capture", default=None)
+
+
+class _Router(io.TextIOBase):
+    """Stands in for sys.stdout/stderr. While a call is capturing, its own prints go to its own buffer.
+    contextlib.redirect_stdout swaps the stream for the whole process, so two users' commands running in
+    different threads could end up in each other's output."""
+
+    def __init__(self, real):
+        self.real = real
+
+    def write(self, s):
+        buf = _capture.get()
+        return (self.real if buf is None else buf).write(s)
+
+    def flush(self):
+        self.real.flush()
+
+    def __getattr__(self, name):
+        return getattr(self.real, name)
+
+
+def _captured(fn) -> tuple[int, str]:
+    for name in ("stdout", "stderr"):
+        if not isinstance(getattr(sys, name), _Router):
+            setattr(sys, name, _Router(getattr(sys, name)))
+    buf = io.StringIO()
+    token = _capture.set(buf)
+    try:
+        code = fn()
+    except SystemExit as e:  # argparse errors and validation failures
+        code = e.code if isinstance(e.code, int) else 1
+        if e.code and not isinstance(e.code, int):
+            buf.write(str(e.code))
+    finally:
+        _capture.reset(token)
+    return code or 0, buf.getvalue()
+
+
 def run_wl(store: Store, argv: list[str] | str) -> str:
     """Run a wl.py command in-process against this store. Returns its output; '[실패 n] …' on error."""
     import wl  # scripts/ must be on sys.path (callers ensure it)
@@ -36,16 +77,8 @@ def run_wl(store: Store, argv: list[str] | str) -> str:
         return "args가 비었음"
     if argv[0] in BLOCKED_WL or "--backend" in argv:
         return f"'{argv[0]}'는 이 환경에서 쓸 수 없는 명령"
-    out, err = io.StringIO(), io.StringIO()
-    code = 0
-    try:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = wl.main(argv, store=store)
-    except SystemExit as e:  # argparse errors and validation failures
-        code = e.code if isinstance(e.code, int) else 1
-        if e.code and not isinstance(e.code, int):
-            err.write(str(e.code))
-    text = (out.getvalue() + err.getvalue()).strip() or "(출력 없음)"
+    code, text = _captured(lambda: wl.main(argv, store=store))
+    text = text.strip() or "(출력 없음)"
     return text if code == 0 else f"[실패 {code}] {text}"
 
 
@@ -98,6 +131,27 @@ def put_doc(store: Store, path: str, content: str) -> str:
     return f"{path} 저장됨 ({len(content)}자)"
 
 
+def update_doc(store: Store, path: str, content: str | None = None, find: str | None = None, replace: str | None = None,
+               allow_shrink: bool = False) -> str:
+    """Replace one passage (find → replace), or the whole document (content). A rewrite that would drop
+    more than half of an existing document must be confirmed: models tend to send back only the part they changed."""
+    old = store.doc(path)
+    if find is not None:
+        if content is not None or replace is None:
+            raise ServiceError("부분 수정은 find와 replace만, 전체 저장은 content만 넣을 것")
+        n = (old or "").count(find) if find else 0
+        if n != 1:
+            raise ServiceError(f"{path}에서 find 문구가 {n}번 나옴. 정확히 한 번 나오는 문구로 다시 (get_doc으로 확인)")
+        store.put_doc(path, old.replace(find, replace))
+        return f"{path} 수정됨"
+    if content is None:
+        raise ServiceError("content 또는 find·replace가 필요")
+    if old and len(old) > 400 and len(content) < len(old) / 2 and not allow_shrink:
+        raise ServiceError(f"{path}가 {len(old)}자에서 {len(content)}자로 줄어 내용이 사라질 수 있음. 일부만 고치려면 find·replace, "
+                           "의도한 정리면 allow_shrink=true")
+    return put_doc(store, path, content)
+
+
 def current_block_path(store: Store) -> str | None:
     status = store.doc("status.md") or ""
     m = re.search(r"blocks/[A-Za-z0-9_.-]+\.md", status)
@@ -117,42 +171,66 @@ def coaching_state(store: Store) -> str:
 
 
 # ---------------------------------------------------------------- records: write
-def ensure_session(store: Store, date: str, title: str | None = None, block: str | None = None,
-                   program_day: str | None = None) -> tuple[str, str]:
-    """Return (session_id, note). Uses an existing session on that date (planned → done), else creates one."""
-    same_day = [s for s in store.rows("sessions") if s["date"] == date]
-    if same_day:
-        s = next((x for x in same_day if x["status"] == "planned"), same_day[-1])
-        if s["status"] != "done":
-            store.update("sessions", {"session_id": s["session_id"]}, {"status": "done"})
-            return s["session_id"], f"세션 {s['session_id']} → done"
-        return s["session_id"], f"세션 {s['session_id']}에 추가"
-    _ok(run_wl(store, ["session", "add", date] + (["--title", title] if title else []) +
-               (["--block", block] if block else []) + (["--day", program_day] if program_day else [])))
-    return date, f"세션 {date} 새로 만듦"
+def _parse_target(text: str) -> dict:
+    m = TARGET.match(str(text).replace("×", "x").replace("X", "x").replace(" ", ""))
+    if not m:
+        raise ServiceError(f"target '{text}': '무게x횟수@RPE' 형식이어야 함 (예: 160x3+@8)")
+    return {"target_weight_kg": m["w"], "target_reps": m["r"], "target_rpe": m["rpe"]}
 
 
 def log_sets(store: Store, date: str, exercise_id: str, sets: list[dict], session_title: str | None = None,
-             block: str | None = None, program_day: str | None = None) -> str:
+             block: str | None = None, program_day: str | None = None, allow_duplicate: bool = False,
+             today: str | None = None) -> str:
     """sets: [{weight_kg, reps, rpe?, set_type?='work', times?=1, target?: '160x3+@8', note?}]
-    Failed attempt: reps=0 and no rpe."""
+    Failed attempt: reps=0 and no rpe. Saved all together or not at all. Targets default to the plan."""
+    d = coach.day(date).isoformat()
+    if today and d > today:
+        raise ServiceError(f"{d}는 미래 날짜 (오늘 {today}). 계획이면 plan_sessions를 쓸 것")
     if not store.find("exercises", exercise_id=exercise_id):
         raise ServiceError(f"운동 '{exercise_id}' 없음 — find_exercise로 찾거나 add_exercise로 추가")
     if not sets:
         raise ServiceError("sets가 비었음")
-    sid, note = ensure_session(store, date, session_title, block, program_day)
-    lines = [note]
+    sessions = [dict(s) for s in store.rows("sessions")]
+    same_day = [s for s in sessions if s["date"] == d]
+    if same_day:
+        cur = next((x for x in same_day if x["status"] == "planned"), same_day[-1])
+        note = f"세션 {cur['session_id']}에 추가" if cur["status"] == "done" else f"세션 {cur['session_id']} → done"
+        cur["status"] = "done"
+    else:
+        cur = {"session_id": d, "date": d, "title": session_title, "status": "done", "block": block, "program_day": program_day}
+        sessions.append(cur)
+        note = f"세션 {d} 새로 만듦"
+    sid = cur["session_id"]
+    existing = store.find("sets", session_id=sid, exercise_id=exercise_id)
+    no, new = max((r["set_no"] for r in existing), default=0), []
     for s in sets:
-        w = "" if s.get("weight_kg") in (None, "") else f"{float(s['weight_kg']):g}"
-        spec = f"{w}x{int(s['reps'])}" + (f"@{float(s['rpe']):g}" if s.get("rpe") not in (None, "") else "")
-        argv = ["set", "add", sid, exercise_id, spec, "--type", s.get("set_type") or "work",
-                "--times", str(int(s.get("times") or 1))]
+        kind = s.get("set_type") or "work"
+        if s["reps"] == 0 and s.get("rpe") is not None:
+            raise ServiceError("실패 세트(0회)는 rpe를 비우고 note에 이유를 적을 것")
         if s.get("target"):
-            argv += ["--target", str(s["target"])]
-        if s.get("note"):
-            argv += ["--note", str(s["note"])]
-        lines.append(_ok(run_wl(store, argv)))
-    lines.append(run_wl(store, ["show", sid]))
+            target = _parse_target(s["target"])
+        else:
+            target = coach.target_for(store, sid, exercise_id, kind) if same_day else {}
+        for n in range(int(s.get("times") or 1)):
+            no += 1
+            new.append(coerce(SETS, {"date": d, "session_id": sid, "exercise_id": exercise_id, "set_no": no, "set_type": kind,
+                                     "weight_kg": s.get("weight_kg"), "reps": s["reps"], "rpe": s.get("rpe"),
+                                     "note": s.get("note") if n == 0 else None, **target}))
+
+    def sig(r):
+        return r["set_type"], r["weight_kg"], r["reps"], r["rpe"]
+    old_sig, new_sig = [sig(r) for r in existing], [sig(r) for r in new]
+    if not allow_duplicate and any(old_sig[i:i + len(new)] == new_sig for i in range(len(old_sig) - len(new) + 1)):
+        raise ServiceError(f"[중복?] {d} {exercise_id}에 똑같은 세트가 이미 있음. 같은 보고를 다시 보낸 거면 그대로 두고, "
+                           "실제로 더 한 세트면 allow_duplicate=true로 다시 호출")
+    store.write({"sessions": sessions, "sets": store.rows("sets") + new})
+    lines = [note, f"{exercise_id}: 세트 {new[0]['set_no']}–{no} 추가 ({len(new)}개)", run_wl(store, ["show", sid])]
+    dev = coach.deviations(new)
+    if dev:
+        lines.append("처방과 다름: " + " / ".join(dev))
+    left = coach.remaining(store, sid)
+    if left:
+        lines.append("남은 종목: " + ", ".join(left))
     return "\n".join(lines)
 
 
@@ -223,10 +301,10 @@ def e1rm(store: Store, lift: str | None = None, all_history: bool = False) -> st
     return run_wl(store, ["e1rm"] + (["--lift", lift] if lift else []) + (["--all"] if all_history else []))
 
 
-def prescribe(store: Store, lift: str, reps: int, rpe: float, step: float = 5) -> str:
+def prescribe(store: Store, lift: str, reps: int, rpe: float, step: float | None = None) -> str:
     """Main lifts: weight from the top-set estimate + personal calibration (see wlcore/estimate.py)."""
     from . import estimate as est
-    return est.prescribe(store.rows("sets"), lift, int(reps), rpe, step)
+    return est.prescribe(store.rows("sets"), lift, int(reps), rpe, step or coach.step_of(store, lift))
 
 
 def load_from_e1rm(store: Store, e1rm_kg: float, reps: float, rpe: float, step: float = 5) -> str:
@@ -237,9 +315,9 @@ def strength_estimate(store: Store, lift: str | None = None) -> str:
     return run_wl(store, ["estimate"] + (["--lift", lift] if lift else []))
 
 
-def adherence_check(store: Store, days: int = 28) -> str:
+def adherence_check(store: Store, days: int = 28, as_of: str | None = None) -> str:
     from .adherence import adherence
-    return adherence(store.rows("sets"), store.rows("sessions"), None, days)
+    return adherence(store.rows("sets"), store.rows("sessions"), as_of, days)
 
 
 def fatigue_check(store: Store) -> str:

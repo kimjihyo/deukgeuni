@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 from wlcore.store import Store  # noqa: E402
 
-USER_COLLECTIONS = ("exercises", "sessions", "sets", "docs", "conversations", "usage")
+USER_COLLECTIONS = ("exercises", "sessions", "sets", "plan_items", "pains", "docs", "conversations", "usage", "export_links")
 
 
 def store_for(db, user_id: str, client=None) -> Store:

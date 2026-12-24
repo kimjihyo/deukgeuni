@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import hashlib
+import io
 import json
 import secrets
 import socket
@@ -12,8 +13,11 @@ import sys
 import threading
 import time
 import unittest
+import zipfile
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
+from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
@@ -38,7 +42,7 @@ class MCPEndToEnd(unittest.TestCase):
     def setUpClass(cls):
         cls.port = free_port()
         cls.base = f"http://127.0.0.1:{cls.port}"
-        cfg = {"public_url": cls.base}
+        cfg = {"public_url": cls.base, "clock": lambda: datetime(2026, 12, 24, 9, 0, tzinfo=ZoneInfo("Asia/Seoul"))}  # Thursday
         cls.client = mongomock.MongoClient()
         cls.db = cls.client["deukgeuni"]
         cls.mcp = build(cfg, cls.db, cls.client)
@@ -267,6 +271,97 @@ class MCPEndToEnd(unittest.TestCase):
         good = self.provider.issue_link_code("tg:1")
         closed = h.post("/login", content=f"req={req}&code={good}", headers={"Content-Type": "application/x-www-form-urlencoded"})
         self.assertEqual(closed.status_code, 400)  # request is dead even with a valid code
+
+    def test_5_onboarding_to_first_session(self):
+        """What a proactive assistant does: ask what to do, save answers, plan, ask again, log, export, delete."""
+        token = self.provider.issue_personal_token("u:newbie", "app")
+
+        async def flow(s, init):
+            async def call(name, **kw):
+                return self.text(await s.call_tool(name, kw))
+            sq, out = "barbell_back_squat", {}
+            out["hello"] = await call("get_next_action")
+            out["saved"] = await call("save_onboarding", goal="6월까지 3대 500", experience="3년", training_days="월수금", session_time="70분",
+                                      injuries="없음", lifts=[{"lift": sq, "weight_kg": 140, "reps": 1}])
+            out["planned"] = await call("plan_sessions", sessions=[
+                {"date": "2026-12-24", "title": "스쿼트 헤비", "items": [
+                    {"exercise_id": sq, "set_type": "top", "reps": "3+", "rpe": 7.5},
+                    {"exercise_id": "leg_curl", "sets": 3, "reps": "10-12", "rpe": 8}]},
+                {"date": "2026-12-26", "title": "벤치", "items": [{"exercise_id": "barbell_bench_press", "sets": 3, "reps": "5", "rpe": 8}]}])
+            out["heavy"] = await call("plan_sessions", sessions=[
+                {"date": "2026-12-28", "title": "x", "items": [{"exercise_id": sq, "reps": "3", "rpe": 8, "weight_kg": 160}]}])
+            out["today"] = await call("get_next_action")
+            out["log"] = await call("log_sets", date="2026-12-24", exercise_id=sq, sets=[{"weight_kg": 125, "reps": 3, "rpe": 8, "set_type": "top"}])
+            out["again"] = await call("log_sets", date="2026-12-24", exercise_id=sq, sets=[{"weight_kg": 125, "reps": 3, "rpe": 8, "set_type": "top"}])
+            out["future"] = await call("log_sets", date="2027-12-24", exercise_id=sq, sets=[{"weight_kg": 125, "reps": 3}])
+            out["no_consent"] = await call("report_pain", area="무릎", severity=3, exercise_ids=[sq], user_agreed=False)
+            out["pain"] = await call("report_pain", area="무릎", severity=3, exercise_ids=[sq], user_agreed=True)
+            out["moved"] = await call("adjust_plan", action="move", date="2026-12-26", to_date="2026-12-27")
+            out["link"] = (await call("get_export_link")).split()[0]
+            out["zip"] = httpx.get(out["link"], timeout=10)
+            out["not_yet"] = await call("delete_my_data", confirm_phrase="응")
+            out["kept"] = self.db["sets"].count_documents({"user_id": "u:newbie"})
+            out["deleted"] = await call("delete_my_data", confirm_phrase="내 기록 전부 삭제")
+            return out
+
+        out = asyncio.run(self.session(token, flow))
+        self.assertIn("onboarding", out["hello"])
+        self.assertIn("온보딩 완료", out["saved"])
+        self.assertIn("계획 저장", out["planned"])
+        self.assertIn("[실패]", out["heavy"])
+        self.assertIn("train_today", out["today"])
+        self.assertIn("스쿼트 탑", out["today"])
+        self.assertIn("남은 종목: 레그", out["log"])
+        self.assertIn("RPE 상한 @7.5 초과", out["log"])
+        self.assertIn("중복", out["again"])
+        self.assertIn("미래", out["future"])
+        self.assertIn("[실패]", out["no_consent"])
+        self.assertIn("증량 멈춤", out["pain"])
+        self.assertIn("12/27", out["moved"])
+        self.assertEqual(out["zip"].headers["cache-control"], "no-store")
+        names = zipfile.ZipFile(io.BytesIO(out["zip"].content)).namelist()
+        for f in ("sets.csv", "plan_items.csv", "pains.csv", "profile.md"):
+            self.assertIn(f"deukgeuni-data/{f}", names)
+        self.assertIn("확인 필요", out["not_yet"])
+        self.assertEqual(out["kept"], 2)
+        self.assertIn("모두 지웠어요", out["deleted"])
+        left = [n for n in self.db.list_collection_names() for d in self.db[n].find() if "u:newbie" in str(d)]
+        self.assertEqual(left, [])
+        self.assertEqual(httpx.get(out["link"], timeout=10).status_code, 404)
+        self.assertEqual(httpx.post(self.base + "/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "initialize"},
+                                    headers={"Authorization": f"Bearer {token}", "Accept": "application/json, text/event-stream"}).status_code, 401)
+
+    def test_6_parallel_calls_lose_nothing(self):
+        """Regression: assistants call log_sets for several exercises at once; writes replace whole tables."""
+        token = self.provider.issue_personal_token("tg:900", "app")
+        lifts = ["barbell_back_squat", "barbell_bench_press", "barbell_deadlift", "leg_press", "leg_curl"]
+
+        async def flow(s, init):
+            for d in range(1, 7):
+                await asyncio.gather(*[s.call_tool("log_sets", {"date": f"2026-12-{d:02d}", "exercise_id": e,
+                                                               "sets": [{"weight_kg": 100, "reps": 5, "rpe": 8, "times": 3}]}) for e in lifts])
+        asyncio.run(self.session(token, flow))
+        self.assertEqual(self.db["sets"].count_documents({"user_id": "tg:900"}), 6 * 5 * 3)
+        self.assertEqual(self.db["sessions"].count_documents({"user_id": "tg:900"}), 6)
+        self.assertEqual(self.db["locks"].count_documents({}), 0)
+
+    def test_7_lock_works_across_processes_and_recovers_from_a_crash(self):
+        """The bot and the MCP server are separate processes: only the lease in MongoDB is shared."""
+        from wlcore.backends import mongodb
+        from wlcore.store import Store
+        self.db["locks"].insert_one({"_id": "tg:901", "token": "other-process", "expires": time.time() + 0.4})
+        st = Store(config={"type": "mongodb", "user": "tg:901", "client": self.client, "database": "deukgeuni"})
+        t = time.time()
+        with st.exclusive():
+            self.assertGreater(time.time() - t, 0.3)  # waited until the other lease ended
+        self.db["locks"].insert_one({"_id": "tg:901", "token": "other-process", "expires": time.time() + 60})
+        wait, mongodb.LOCK_WAIT_SECONDS = mongodb.LOCK_WAIT_SECONDS, 0.2
+        try:
+            with self.assertRaisesRegex(ValueError, "저장 중"), st.exclusive():
+                pass
+        finally:
+            mongodb.LOCK_WAIT_SECONDS = wait
+            self.db["locks"].delete_many({})
 
 
 if __name__ == "__main__":

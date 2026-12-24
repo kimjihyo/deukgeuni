@@ -6,7 +6,7 @@ bot.example.com {
 		reverse_proxy 127.0.0.1:8080
 	}
 	# MCP 서버 (Claude, ChatGPT 등) + OAuth 로그인
-	@mcp path /mcp /mcp/* /.well-known/oauth-authorization-server /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /authorize /token /register /revoke /login
+	@mcp path /mcp /mcp/* /.well-known/oauth-authorization-server /.well-known/oauth-protected-resource /.well-known/oauth-protected-resource/* /authorize /token /register /revoke /login /export
 	handle @mcp {
 		reverse_proxy 127.0.0.1:8081 {
 			flush_interval -1
