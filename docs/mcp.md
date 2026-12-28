@@ -108,7 +108,7 @@ PUBLIC_URL=https://bot.example.com WL_MONGO_URI=... python -m mcp_server serve  
 
 ## TypeScript 판
 
-같은 서버를 TypeScript로 옮긴 것이 [`mcp_node/`](../mcp_node/README.md)에 있다. 도구·로그인·데이터베이스가 같고, Cloudflare Workers와 Node에서 돈다.
+같은 서버를 TypeScript로 옮긴 것이 [`mcp_node/`](../mcp_node/README.md)에 있다. 도구·로그인·데이터베이스가 같고, Cloudflare Workers와 Node에서 돈다. 예전 데이터 폴더를 zip으로 올려 옮기는 `get_import_link` 도구는 TypeScript 판에만 있다.
 
 ## 테스트
 

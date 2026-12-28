@@ -96,13 +96,35 @@ export async function exportOwner(db: Db, token: string): Promise<string | null>
   return d && d.expires_at > nowSec() ? d.user_id : null;
 }
 
+// ---------------------------------------------------------------- import links
+// A one-time upload page for moving an old data folder into this account (the connecting app can't send files).
+const IMPORT_LINK_TTL = 30 * 60;
+
+export async function issueImport(db: Db, userId: string): Promise<string> {
+  await db.collection("import_links").deleteMany({ user_id: userId });
+  const token = tokenUrlsafe(32);
+  await db.collection("import_links").insertOne({ hash: await sha256Hex(token), user_id: userId, expires_at: nowSec() + IMPORT_LINK_TTL });
+  return token;
+}
+
+export async function importOwner(db: Db, token: string): Promise<string | null> {
+  if (!token) return null;
+  const d = await db.collection("import_links").findOne({ hash: await sha256Hex(token) });
+  return d && d.expires_at > nowSec() ? d.user_id : null;
+}
+
+/** The link works once: removed after a successful import. */
+export async function consumeImport(db: Db, token: string): Promise<void> {
+  await db.collection("import_links").deleteMany({ hash: await sha256Hex(token) });
+}
+
 // ---------------------------------------------------------------- usage
 export async function recordUsage(db: Db, userId: string, kind: string, tz: string): Promise<void> {
   await db.collection("usage").updateOne({ user_id: userId, day: localNow(tz).date }, { $inc: { [`${kind}_calls`]: 1 } }, { upsert: true });
 }
 
 // ---------------------------------------------------------------- user data
-const USER_COLLECTIONS = ["exercises", "sessions", "sets", "plan_items", "pains", "docs", "conversations", "usage", "export_links"];
+const USER_COLLECTIONS = ["exercises", "sessions", "sets", "plan_items", "pains", "docs", "conversations", "usage", "export_links", "import_links"];
 
 /** CSV records + Markdown docs, the same layout as a file data folder (usable with wl.py). */
 export async function exportZip(db: Db, userId: string): Promise<Uint8Array> {
