@@ -2,7 +2,7 @@
 // The connecting app's model does the thinking; this server provides 득근이's memory, calculations and knowledge.
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { deleteAll, issueExport, issueImport, issueLinkCode, recordUsage } from "./accounts.js";
+import { deleteAll, issueExport, issueLinkCode, recordUsage } from "./accounts.js";
 import * as coach from "./coach.js";
 import type { Db, MongoClient } from "./db.js";
 import { INSTRUCTIONS } from "./instructions.js";
@@ -244,9 +244,6 @@ export function buildServer(cfg: Config, db: Db, client: MongoClient | undefined
   // ---------------------------------------------------------------- tools: my data
   tool("get_export_link", "내 기록 전체를 파일(zip: CSV와 문서)로 받는 링크를 만든다 (10분). 링크를 가진 사람은 누구나 받을 수 있으니 본인에게만 전한다.", WRITE, {},
     async () => `${publicUrl}/export?t=${await issueExport(db, subject)}\n10분 동안 받을 수 있어요. 다른 사람에게 보내지 마세요.`);
-
-  tool("get_import_link", "예전 기록(wl.py 데이터 폴더, 예: GitHub 데이터 레포를 Download ZIP한 파일)을 이 계정으로 가져오는 업로드 링크를 만든다 (30분, 한 번만). 사용자가 예전 기록을 옮기고 싶다고 할 때. 이미 세트 기록이 있으면 페이지에서 덮어쓰기를 체크해야 한다.", WRITE, {},
-    async () => `${publicUrl}/import?t=${await issueImport(db, subject)}\n30분 동안 한 번 쓸 수 있어요. 데이터 폴더를 zip으로 올리면 이 계정의 기록이 그 내용으로 바뀌어요. 다른 사람에게 보내지 마세요.`);
 
   tool("delete_my_data", `내 계정과 기록을 전부 지운다. 되돌릴 수 없다. 먼저 get_export_link를 권하고, 사용자가 직접 '${DELETE_PHRASE}'라고 말했을 때만 그 말을 confirm_phrase에 넣는다.`, DELETE,
     { confirm_phrase: z.string().default("") }, async (a) => {

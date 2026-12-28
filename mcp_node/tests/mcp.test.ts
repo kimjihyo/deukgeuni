@@ -11,7 +11,7 @@ import { FakeDb } from "./fakedb.js";
 
 const BASE = "http://127.0.0.1:8081";
 const PY_TOOLS = ["add_exercise", "adherence_check", "adjust_plan", "delete_my_data", "delete_set", "e1rm", "edit_set", "exercise_history",
-  "fatigue_check", "find_exercise", "get_coaching_state", "get_doc", "get_export_link", "get_import_link", "get_link_code", "get_next_action", "get_session",
+  "fatigue_check", "find_exercise", "get_coaching_state", "get_doc", "get_export_link", "get_link_code", "get_next_action", "get_session",
   "load_from_e1rm", "log_sets", "plan_sessions", "prescribe", "read_knowledge", "report_pain", "save_onboarding", "set_session",
   "update_doc", "weekly_volume"];
 let db: FakeDb, app: App;
@@ -130,7 +130,7 @@ describe("MCP end to end", () => {
       return o;
     });
     assert.match(out.instructions, /득근이/);
-    assert.deepEqual(Object.keys(out.tools).sort(), PY_TOOLS);  // mcp_server/server.py's 26 tools + get_import_link (TypeScript only)
+    assert.deepEqual(Object.keys(out.tools).sort(), PY_TOOLS);  // the same 26 tools as mcp_server/server.py
     assert.equal(out.tools.e1rm.annotations.readOnlyHint, true);
     assert.equal(out.tools.delete_set.annotations.destructiveHint, true);
     assert.equal(out.tools.log_sets.annotations.readOnlyHint, false);

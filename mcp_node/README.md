@@ -6,14 +6,12 @@
 - **같은 데이터베이스**: 컬렉션·필드가 Python 서버와 같다. 텔레그램 봇(Python)과 한 MongoDB를 같이 쓰고, Python 쪽에서 발급한 토큰·연결 코드도 그대로 통한다
 - **같은 답**: 계산·기록·계획 코드의 출력이 Python과 글자까지 같다 (`tests/parity`)
 - **다른 것**: 세션을 기억하지 않는다(요청마다 새로 처리, JSON 응답). 서버리스(Workers, Cloud Run)에 맞춘 것. 내보내기 zip은 압축 없이 묶는다
-- **더 있는 것**: `get_import_link` 도구와 `/import` 업로드 페이지. 예전 데이터 폴더(wl.py 형식, csv 또는 jsonl)를 zip으로 올리면 그 계정으로 옮긴다. Python의 `python -m bot import-user`와 같은 결과이고, 서버 밖에서 DB 연결 문자열을 쓸 필요가 없다
 
 ```
 src/
   model.ts estimate.ts coach.ts service.ts   기록·계산·코칭 규칙 (scripts/wlcore 그대로)
   store.ts                                   사용자별 저장소 (MongoDB, 사용자 잠금)
-  oauth.ts accounts.ts                       로그인, 연결 코드, 내보내기·가져오기 링크, 삭제
-  importer.ts unzip.ts                       예전 데이터 폴더 가져오기 (zip 읽기, csv 읽기)
+  oauth.ts accounts.ts                       로그인, 연결 코드, 내보내기, 삭제
   server.ts                                  MCP 도구·프롬프트·리소스
   app.ts                                     HTTP 경로 (Web 표준 Request/Response)
   worker.ts  node.ts                         Cloudflare Workers / Node 진입점
@@ -28,7 +26,6 @@ cd mcp_node && npm install && npm test
 - `tests/mcp.test.ts`: `tests/test_mcp.py`와 같은 흐름. 인증 없는 요청 거부, 메타데이터, 클라이언트 등록, PKCE 로그인(틀린 코드 포함), 토큰 교환, 도구·프롬프트·리소스, 갱신 토큰 교체, 해제, 사용자 분리, 개인 토큰, 무차별 대입 차단, 온보딩부터 첫 기록·내보내기·삭제, 동시 기록, 프로세스 사이 잠금
 - `tests/parity.test.ts`: `tests/parity/scenarios.json`의 기록·계획·통증·온보딩·문서 작업을 TypeScript로 돌려 Python 결과(`expected.json`)와 비교. Python 코드나 시나리오를 바꾸면 `python3 mcp_node/tests/parity/run_py.py`로 다시 만든다
 - 실제 기록으로 비교할 때(로컬에서만, 결과 파일을 레포에 두지 않는다): `run_py.py <시나리오> <출력> --data <데이터 폴더>`와 `tests/parity/run_ts.ts`의 `loadDataFolder`
-- `tests/import.test.ts`: 가져오기 링크 → 업로드 페이지 → 기록·문서 확인, 한 번만 쓰기, 기존 기록 덮어쓰기 확인, 잘못된 파일. 실제 데이터 폴더로는 `WL_TEST_DATA=<데이터 폴더> npm test` (wl.py와 개수·문서 비교)
 - DB는 메모리 가짜(`tests/fakedb.ts`)를 쓴다. 실제 MongoDB(Atlas) 연결은 배포할 때 확인한다
 
 ## Cloudflare Workers
